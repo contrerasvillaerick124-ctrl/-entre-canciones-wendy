@@ -1,0 +1,175 @@
+.nav.nav {
+  background: #fffdf9;
+  border-bottom: 1px solid #dcd4c8;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: color 350ms ease;
+}
+
+.nav.nav[data-en-portada='true'] {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.nav .nav-contenedor {
+  gap: 0.75rem;
+}
+
+.nav .nav-logo {
+  flex: 0 0 auto;
+  color: #343044;
+  text-decoration: none;
+}
+
+.nav[data-en-portada='true'] .nav-logo {
+  color: #f7f3ee;
+  text-shadow: 0 1px 14px rgb(24 22 32 / 28%);
+}
+
+.nav .nav-logo:focus-visible,
+.nav .nav-item:focus-visible,
+.nav .nav-entrar:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+.nav .nav-lista {
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.nav .nav-item {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-height: 42px;
+  padding: 0.5rem 0.78rem;
+  border: 0;
+  background: transparent;
+  color: #5a5466;
+  white-space: nowrap;
+  transition: color 250ms ease, opacity 250ms ease;
+}
+
+.nav .nav-item.activo {
+  background: transparent;
+  color: #fffdf9;
+}
+
+.nav[data-en-portada='true'] .nav-item:not(.activo) {
+  color: #f7f3ee;
+  text-shadow: 0 1px 10px rgb(24 22 32 / 25%);
+}
+
+.nav .nav-indicador-activo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 14px;
+  background: #c5a9c8;
+  box-shadow: 0 4px 12px rgb(52 48 68 / 12%);
+}
+
+.nav .nav-item:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.nav .nav-item:not(:disabled):hover {
+  color: #343044;
+}
+
+.nav .nav-icon,
+.nav .nav-texto {
+  position: relative;
+  z-index: 1;
+}
+
+.nav .nav-entrar {
+  border: 1px solid rgb(247 243 238 / 28%);
+  background: #343044;
+  box-shadow: 0 5px 16px rgb(24 22 32 / 18%);
+}
+
+.nav .nav-entrar:focus-visible {
+  outline-color: #eadff0;
+}
+
+.nav-transicion-overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: #343044;
+  pointer-events: auto;
+}
+
+.entrada-overlay {
+  background: #343044;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .nav.nav .nav-contenedor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.4rem;
+    padding: 0.45rem 0.65rem 0.5rem;
+  }
+
+  .nav .nav-logo {
+    justify-self: start;
+    padding-inline: 0.35rem;
+    font-size: 1.55rem;
+  }
+
+  .nav .nav-entrar {
+    justify-self: end;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .nav .nav-lista {
+    grid-column: 1 / -1;
+    display: flex;
+    width: 100%;
+    gap: 0.18rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0.15rem 0.05rem 0.2rem;
+  }
+
+  .nav .nav-lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav .nav-item {
+    flex: 0 0 auto;
+    min-height: 38px;
+    gap: 0.35rem;
+    padding: 0.42rem 0.62rem;
+    border-radius: 11px;
+    font-size: 0.78rem;
+  }
+
+  .nav .nav-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav .nav-item {
+    gap: 0.25rem;
+    padding-inline: 0.48rem;
+    font-size: 0.73rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav.nav,
+  .nav .nav-item,
+  .nav .nav-entrar {
+    transition-duration: 1ms !important;
+  }
+}

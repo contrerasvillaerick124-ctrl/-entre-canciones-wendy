@@ -1,0 +1,6 @@
+-- Plantilla. NO ejecutar tal cual: reemplazar los valores.
+-- Ejecutar DESPUÉS de invitar al admin desde Authentication → Users.
+--
+-- insert into perfiles_admin (user_id, email, nombre)
+-- values ('<UUID-DEL-ADMIN>', '<email>', '<nombre>')
+-- on conflict (user_id) do nothing;

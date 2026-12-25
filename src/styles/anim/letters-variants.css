@@ -1,0 +1,1205 @@
+.letter-collection .collection-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  padding: 1.25rem 0.75rem 2rem;
+}
+
+.letter-collection .collection-item {
+  display: grid;
+  min-width: 0;
+  list-style: none;
+  transform-origin: 50% 15%;
+}
+
+.letter-collection .collection-item-inner {
+  transform-origin: 50% 15%;
+}
+
+.letter-collection .rotacion--uno { transform: rotate(-2.4deg); }
+.letter-collection .rotacion--dos { transform: rotate(1.7deg); }
+.letter-collection .rotacion--tres { transform: rotate(-1.1deg); }
+.letter-collection .rotacion--cuatro { transform: rotate(2.6deg); }
+.letter-collection .rotacion--cinco { transform: rotate(-1.8deg); }
+.letter-collection .rotacion--seis { transform: rotate(0.8deg); }
+.letter-collection .rotacion--siete { transform: rotate(2.1deg); }
+.letter-collection .rotacion--ocho { transform: rotate(-0.5deg); }
+
+.letter-collection .collection-sobrelay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.letter-collection .item-wrapper {
+  width: 100%;
+}
+
+.letter-collection .letter-envelope {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.letter-collection .letter-single-stage {
+  position: relative;
+  display: grid;
+  min-height: min(72svh, 650px);
+  place-items: center;
+  padding: 2.8rem 0 1.25rem;
+}
+
+.letter-collection .letter-single-envelope {
+  display: grid;
+  width: min(88vw, 560px);
+  min-height: 330px;
+  place-items: center;
+  transform-origin: 50% 20%;
+}
+
+.letter-collection .letter-single-envelope .letter-envelope {
+  width: min(88vw, 560px);
+  margin: 0 auto;
+}
+
+.letter-collection .letter-counter {
+  position: absolute;
+  top: 0.6rem;
+  right: clamp(0.25rem, 3vw, 1rem);
+  margin: 0;
+  color: #8a8496;
+  font-family: var(--font-funcional);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.letter-collection .letter-single-envelope.en-reposo {
+  animation: none;
+}
+
+.letter-collection .letter-single-envelope.en-reposo .letter-envelope {
+  animation: sobre-respirar 7.5s ease-in-out infinite;
+}
+
+.letter-collection .letter-single-stage .envelope-art {
+  width: min(100%, 560px);
+}
+
+.letter-collection .letter-single-stage .letter-envelope {
+  width: min(88vw, 560px);
+}
+
+.letter-collection .letter-single-stage .envelope-frente {
+  width: 100%;
+  padding: 0.6rem 0.75rem 1rem;
+}
+
+.letter-collection .letter-single-stage .envelope-art {
+  max-width: 560px;
+  filter: drop-shadow(0 15px 22px rgb(52 48 68 / 15%));
+}
+
+.letter-collection .letter-single-stage .envelope-etiqueta {
+  width: min(100%, 500px);
+  margin-top: -0.5rem;
+}
+
+.letter-collection .letter-single-stage .envelope-titulo {
+  font-family: var(--font-manuscrito);
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.letter-collection .letter-single-stage .envelope-subtitulo {
+  max-width: 36ch;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.letter-collection .letter-single-stage .envelope-pista {
+  right: 1.7rem;
+  bottom: 1.1rem;
+  opacity: 0.82;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+}
+
+.letter-collection .letter-single-stage .envelope-pista {
+  right: 1.8rem;
+  bottom: 1.2rem;
+  color: #5a5466;
+  font-family: var(--font-manuscrito);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  letter-spacing: 0.02em;
+}
+
+.letter-collection .envelope-frente:disabled {
+  cursor: default;
+}
+
+.letter-collection .letter-loading-stage {
+  display: grid;
+  min-height: min(72svh, 650px);
+  place-items: center;
+  padding: 2rem 0;
+}
+
+.letter-collection .letter-envelope-skeleton {
+  width: min(88vw, 560px);
+  aspect-ratio: 280 / 190;
+  border: 1px solid rgb(216 201 181 / 70%);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f7f3ee 8%, #e9dff0 48%, #f7f3ee 88%);
+  box-shadow: 0 14px 34px rgb(52 48 68 / 12%);
+}
+
+.letter-collection .letter-skeleton-label {
+  width: min(42vw, 190px);
+  height: 13px;
+  margin-top: -1.3rem;
+  border-radius: 999px;
+  background: #e9dff0;
+  opacity: 0.72;
+}
+
+.letter-collection .letter-finish {
+  display: grid;
+  min-height: min(68svh, 580px);
+  place-content: center;
+  justify-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.letter-collection .letter-finish-mark {
+  color: #c5a9c8;
+  font-size: 2rem;
+}
+
+.letter-collection .letter-finish p {
+  margin: 0;
+  color: #343044;
+  font-family: var(--font-titulos);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+.letter-collection .letter-finish button {
+  min-height: 46px;
+  padding: 0.65rem 1.3rem;
+  border: 1px solid #c5a9c8;
+  border-radius: 999px;
+  background: #e9dff0;
+  color: #343044;
+  font-family: var(--font-funcional);
+  cursor: pointer;
+}
+
+.letter-collection .letter-finish button:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+.letter-collection .envelope-frente {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0.55rem 0.6rem 0.75rem;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #343044;
+  text-align: center;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter-collection .letter-envelope:hover .envelope-frente {
+  transform: translateY(-5px);
+}
+
+.letter-collection .envelope-frente:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+.letter-collection .envelope-art {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 9px 12px rgb(52 48 68 / 11%));
+}
+
+.letter-collection .envelope-shadow {
+  fill: #343044;
+  opacity: 0.08;
+  transform: translateY(4px);
+}
+
+.letter-collection .envelope-body {
+  fill: #f1dedc;
+  stroke: #d8c9b5;
+  stroke-width: 1.2;
+}
+
+.letter-collection .envelope-side {
+  stroke: #d8c9b5;
+  stroke-width: 0.8;
+}
+
+.letter-collection .envelope-side--left {
+  fill: #f2dedb;
+}
+
+.letter-collection .envelope-side--right {
+  fill: #f7e9e5;
+}
+
+.letter-collection .envelope-pocket {
+  fill: #e9d2d0;
+  stroke: #d8c9b5;
+  stroke-width: 0.9;
+}
+
+.letter-collection .envelope-flap-group {
+  transform-box: view-box;
+  transform-origin: 50% 50px;
+  transform-style: preserve-3d;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+.letter-collection .envelope-flap {
+  fill: #e9c9c8;
+  stroke: #d8b6b5;
+  stroke-width: 1.1;
+  transform: none;
+  transition: none;
+}
+
+.letter-collection .envelope-flap-line {
+  fill: none;
+  stroke: #fffaf5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.88;
+}
+
+.letter-collection .envelope-paper-preview {
+  fill: #fffdf8;
+  stroke: #d8c9b5;
+  stroke-width: 0.8;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.letter-collection .envelope-etiqueta {
+  position: static;
+  display: flex;
+  width: min(100%, 270px);
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  margin-top: -0.15rem;
+  padding: 0.15rem 0.4rem 0;
+  transform: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1.1;
+}
+
+.letter-collection .envelope-titulo {
+  max-width: 100%;
+  overflow: hidden;
+  color: #343044;
+  font-family: var(--font-titulos);
+  font-size: clamp(1.05rem, 2.3vw, 1.38rem);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.letter-collection .envelope-subtitulo {
+  display: -webkit-box;
+  max-width: 30ch;
+  overflow: hidden;
+  color: #5a5466;
+  font-family: var(--font-manuscrito);
+  font-size: clamp(1.08rem, 2vw, 1.34rem);
+  line-height: 1.1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.letter-collection .envelope-fecha {
+  margin-top: 0.2rem;
+  color: #8a8496;
+  font-family: var(--font-funcional);
+  font-size: 0.72rem;
+}
+
+.letter-collection .envelope-pista {
+  right: 1.1rem;
+  bottom: 1.1rem;
+  color: #5a5466;
+  font-family: var(--font-funcional);
+  font-size: 0.72rem;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.letter-collection .letter-envelope:hover .envelope-pista,
+.letter-collection .envelope-frente:focus-visible .envelope-pista {
+  opacity: 0.82;
+}
+
+.letter-collection .envelope-demo,
+.letter-demo-mark {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin-top: 0.35rem;
+  padding: 0.18rem 0.65rem;
+  border: 1px solid #d8c9b5;
+  border-radius: 999px;
+  background: #f7f3ee;
+  color: #5a5466;
+  font-family: var(--font-funcional);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* Clásico floral: se rompe el sello, abre la solapa y luego sube el papel. */
+.letter-collection .envelope-art--classic .envelope-botanical path {
+  fill: none;
+  stroke: #83927e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.letter-collection .envelope-art--classic .envelope-botanical ellipse {
+  fill: #a6b19c;
+}
+
+.letter-collection .envelope-art--classic .petal-flower ellipse {
+  fill: #c5a9c8;
+}
+
+.letter-collection .envelope-art--classic .petal-flower circle {
+  fill: #f7f3ee;
+}
+
+.letter-collection .envelope-art--classic .petal-flower--white ellipse {
+  fill: #fffdf8;
+}
+
+.letter-collection .envelope-art--classic .petal-flower--white circle {
+  fill: #c5a9c8;
+}
+
+.letter-collection .envelope-seal {
+  fill: #c5a9c8;
+  stroke: #a888aa;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease;
+}
+
+.letter-collection .envelope-seal path {
+  fill: #f7f3ee;
+}
+
+.letter-collection .envelope-seal .seal-crack {
+  fill: none;
+  stroke: #8b6f91;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .envelope-seal {
+  opacity: 0;
+  transform: scale(0.35) rotate(-18deg);
+}
+
+.letter-collection .envelope-art--classic .seal-crack {
+  fill: none;
+  stroke: #8b6f91;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--classic .seal-crack--left {
+  transform-origin: 127px 84px;
+}
+
+.letter-collection .envelope-art--classic .seal-crack--right {
+  transform-origin: 153px 84px;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-crack {
+  opacity: 0.9;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-crack--left {
+  transform: translate(-5px, 3px) rotate(-10deg);
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-crack--right {
+  transform: translate(5px, 3px) rotate(10deg);
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .envelope-flap-group {
+  transform: rotateX(170deg);
+  transition-delay: 720ms;
+}
+
+.letter-collection .seal-petal {
+  fill: #c5a9c8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
+}
+
+.letter-collection .seal-petal--one { transform: translate(0, -5px) rotate(-20deg); }
+.letter-collection .seal-petal--two { transform: translate(0, -6px) rotate(10deg); }
+.letter-collection .seal-petal--three { transform: translate(0, -3px) rotate(-8deg); }
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-petal {
+  opacity: 0.76;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--one {
+  transform: translate(-5px, 20px) rotate(-65deg);
+  transition-delay: 450ms;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--two {
+  transform: translate(8px, 24px) rotate(62deg);
+  transition-delay: 620ms;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--three {
+  transform: translate(2px, 29px) rotate(-48deg);
+  transition-delay: 780ms;
+}
+
+/* Cinta de lino: el lazo cae antes de la solapa. */
+.letter-collection .envelope-art--linen .linen-ribbon {
+  fill: #d8c9b5;
+  opacity: 0.94;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1), opacity 760ms ease;
+}
+
+.letter-collection .envelope-art--linen .envelope-body {
+  fill: #f7f3ee;
+  stroke: #d8c9b5;
+}
+
+.letter-collection .envelope-art--linen .envelope-side--left {
+  fill: #f1ebe3;
+}
+
+.letter-collection .envelope-art--linen .envelope-side--right {
+  fill: #fffdf8;
+}
+
+.letter-collection .envelope-art--linen .envelope-pocket,
+.letter-collection .envelope-art--linen .envelope-flap {
+  fill: #eee7dc;
+  stroke: #d8c9b5;
+}
+
+.letter-collection .envelope-art--linen .linen-ribbon--vertical {
+  fill: #d0bea6;
+}
+
+.letter-collection .envelope-art--linen .linen-weave {
+  fill: none;
+  stroke: #d8c9b5;
+  stroke-width: 0.65;
+  stroke-dasharray: 1 4;
+  opacity: 0.3;
+}
+
+.letter-collection .envelope-art--linen .linen-bow path,
+.letter-collection .envelope-art--linen .bow-knot {
+  fill: #c6b295;
+  stroke: #ad997b;
+  stroke-width: 1;
+}
+
+.letter-collection .envelope-art--linen .bow-tail,
+.letter-collection .envelope-art--linen .bow-loop,
+.letter-collection .envelope-art--linen .bow-knot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms ease;
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .bow-loop {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .bow-knot {
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .bow-tail--left {
+  transform: translate(-23px, 20px) rotate(-18deg);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .bow-tail--right {
+  transform: translate(23px, 20px) rotate(18deg);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .linen-ribbon--vertical {
+  opacity: 0.38;
+  transform: translateY(18px) rotate(8deg);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .linen-ribbon--horizontal {
+  opacity: 0.28;
+  transform: translateY(17px) scaleX(0.68);
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .envelope-flap-group {
+  transform: rotateX(170deg);
+  transition-delay: 900ms;
+}
+
+/* Bolsillo: sin solapa, la hoja se desliza desde el bolsillo. */
+.letter-collection .envelope-art--pocket .envelope-body {
+  fill: #e9dff0;
+  stroke: #c5a9c8;
+}
+
+.letter-collection .envelope-art--pocket .pocket-border {
+  fill: none;
+  stroke: #bda5c3;
+  stroke-width: 1;
+}
+
+.letter-collection .envelope-art--pocket .pocket-front {
+  fill: #e1d2e8;
+  stroke: #c5a9c8;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--pocket .pocket-top-stitch {
+  fill: none;
+  stroke: #c5a9c8;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.letter-collection .envelope-art--pocket .pocket-thread {
+  fill: none;
+  stroke: #c5a9c8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease;
+}
+
+.letter-collection .envelope-art--pocket .pocket-thread-button {
+  fill: #c5a9c8;
+  stroke: #a88daf;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+}
+
+.letter-collection .envelope-art--pocket .pocket-paper {
+  fill: #fffdf8;
+  stroke: #d8c9b5;
+  stroke-width: 1;
+  transform: translateY(29px);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--pocket .pocket-paper-lines {
+  fill: none;
+  stroke: #d8c9b5;
+  stroke-width: 1;
+  transform: translateY(29px);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--pocket .pocket-seal {
+  fill: #c5a9c8;
+}
+
+.letter-collection .envelope-art--pocket .pocket-seal-center {
+  fill: #f7f3ee;
+}
+
+.letter-collection .envelope-art--pocket .pocket-corner {
+  fill: none;
+  stroke: #a88daf;
+  stroke-width: 1.4;
+}
+
+.letter-collection .envelope-art--pocket[data-open='true'] .pocket-paper,
+.letter-collection .envelope-art--pocket[data-open='true'] .pocket-paper-lines {
+  transform: translateY(-33px);
+  transition-delay: 850ms;
+}
+
+.letter-collection .envelope-art--pocket[data-open='true'] .pocket-front {
+  transform: rotateX(24deg) translateY(10px);
+}
+
+.letter-collection .envelope-art--pocket[data-open='true'] .pocket-thread {
+  stroke-dashoffset: 80;
+  opacity: 0.3;
+}
+
+.letter-collection .envelope-art--pocket[data-open='true'] .pocket-thread-button {
+  opacity: 0;
+  transform: translate(8px, 9px) rotate(25deg);
+}
+
+/* Kraft suave con rama de lavanda y etiqueta que se levanta. */
+.letter-collection .envelope-art--lavender .envelope-body {
+  fill: #e5d7c2;
+  stroke: #c7b397;
+}
+
+.letter-collection .envelope-art--lavender .envelope-side--left {
+  fill: #e2d2bb;
+}
+
+.letter-collection .envelope-art--lavender .envelope-side--right {
+  fill: #eadfce;
+}
+
+.letter-collection .envelope-art--lavender .envelope-pocket,
+.letter-collection .envelope-art--lavender .envelope-flap {
+  fill: #d8c9b5;
+  stroke: #c7b397;
+}
+
+.letter-collection .lavender-stem,
+.letter-collection .lavender-leaf {
+  fill: none;
+  stroke: #83927e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.letter-collection .lavender-sprig-motion {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--lavender[data-open='true'] .lavender-sprig-motion {
+  transform: rotate(-5deg);
+}
+
+.letter-collection .lavender-buds ellipse {
+  fill: #a88daf;
+  stroke: #8e7596;
+  stroke-width: 0.7;
+}
+
+.letter-collection .lavender-tag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms ease;
+}
+
+.letter-collection .lavender-tag path:first-child {
+  fill: #f7f3ee;
+  stroke: #c7b397;
+  stroke-width: 1;
+}
+
+.letter-collection .lavender-tag circle {
+  fill: #c5a9c8;
+}
+
+.letter-collection .lavender-tag .tag-string {
+  fill: none;
+  stroke: #98836d;
+  stroke-width: 1;
+}
+
+.letter-collection .lavender-tag-title {
+  fill: #5a5466;
+  font-family: var(--font-manuscrito);
+  font-size: 8px;
+  pointer-events: none;
+}
+
+.letter-collection .envelope-art--lavender[data-open='true'] .lavender-tag {
+  opacity: 0.35;
+  transform: translateY(-25px) rotate(-14deg);
+}
+
+.letter-collection .envelope-art--lavender[data-open='true'] .envelope-flap-group {
+  transform: rotateX(170deg);
+  transition-delay: 900ms;
+}
+
+/* Acuarela: manchas suaves y pétalos que se despliegan antes de la solapa. */
+.letter-collection .envelope-art--watercolor .envelope-body {
+  fill: #f0dfe0;
+  stroke: #d7c4d9;
+}
+
+.letter-collection .envelope-art--watercolor .envelope-side--left {
+  fill: #f2dfe0;
+}
+
+.letter-collection .envelope-art--watercolor .envelope-side--right {
+  fill: #e9dff0;
+}
+
+.letter-collection .envelope-art--watercolor .envelope-pocket,
+.letter-collection .envelope-art--watercolor .envelope-flap {
+  fill: #e8d5df;
+  stroke: #cbb9d2;
+}
+
+.letter-collection .watercolor-edge {
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+
+.letter-collection .watercolor-petal {
+  fill: #fffdf8;
+  stroke: #dfd0e1;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--top { transition-delay: 120ms; }
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--right { transition-delay: 330ms; }
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--bottom { transition-delay: 540ms; }
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--left { transition-delay: 750ms; }
+
+.letter-collection .watercolor-petal--top {
+  transform: translateY(8px) scale(0.7);
+}
+
+.letter-collection .watercolor-petal--right {
+  transform: translateX(-8px) scale(0.7);
+}
+
+.letter-collection .watercolor-petal--bottom {
+  transform: translateY(-8px) scale(0.7);
+}
+
+.letter-collection .watercolor-petal--left {
+  transform: translateX(8px) scale(0.7);
+}
+
+.letter-collection .watercolor-flower-center {
+  fill: #c5a9c8;
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--top {
+  transform: translateY(-2px) scale(1);
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--right {
+  transform: translateX(2px) scale(1);
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--bottom {
+  transform: translateY(2px) scale(1);
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--left {
+  transform: translateX(-2px) scale(1);
+}
+
+.letter-collection .watercolor-seal circle:first-child {
+  fill: #8e7896;
+  stroke: #715d7b;
+  stroke-width: 1;
+}
+
+.letter-collection .watercolor-seal circle:last-child {
+  fill: #eadff0;
+}
+
+.letter-collection .watercolor-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 900ms ease, transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .envelope-flap-group {
+  transform: rotateX(170deg);
+  transition-delay: 1050ms;
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-seal {
+  opacity: 0;
+  transform: scale(0.45);
+  transition-delay: 850ms;
+}
+
+.letter-collection .letter-envelope.abierta .envelope-paper-preview {
+  opacity: 1;
+  transform: translateY(-42px);
+  transition-delay: 1.45s;
+  transition-duration: 850ms;
+}
+
+@keyframes sobre-respirar {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(0.25deg); }
+}
+
+/* Imagen de poema: carga estática, error recuperable y zoom de un nivel. */
+.letter-viewer .hoja-carta {
+  display: flex;
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.letter-viewer .letter-viewer-contenedor {
+  width: min(94vw, 780px);
+  max-height: 94vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.letter-viewer .poem-image-frame {
+  position: relative;
+  display: grid;
+  width: min(92vw, 760px);
+  max-height: 82vh;
+  min-height: 140px;
+  margin: 0 auto 1.25rem;
+  padding: 0.65rem;
+  overflow: auto;
+  place-items: start center;
+  border: 1px solid #e8e2d8;
+  border-radius: 4px;
+  background: #f7f3ee;
+}
+
+.letter-viewer .poem-image-skeleton {
+  width: 100%;
+  min-height: 260px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f7f3ee, #e9dff0 52%, #f7f3ee);
+}
+
+.letter-viewer .poem-image {
+  display: block;
+  max-width: 100%;
+  max-height: none;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.letter-viewer .poem-image.visible {
+  opacity: 1;
+}
+
+.letter-viewer .poem-image-expand {
+  position: sticky;
+  bottom: 0.4rem;
+  justify-self: end;
+  min-height: 38px;
+  margin: -2.5rem 0.35rem 0.35rem auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d8c9b5;
+  border-radius: 999px;
+  background: rgb(247 243 238 / 94%);
+  color: #343044;
+  font-family: var(--font-funcional);
+  cursor: zoom-in;
+}
+
+.letter-viewer .poem-image-error,
+.letter-viewer .letter-content-empty {
+  width: min(100%, 500px);
+  margin: 1rem auto;
+  padding: 1rem;
+  color: #5a5466;
+  font-family: var(--font-manuscrito);
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.letter-viewer .poem-image-error button {
+  min-height: 40px;
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #c5a9c8;
+  border-radius: 999px;
+  background: #e9dff0;
+  color: #343044;
+  cursor: pointer;
+}
+
+.letter-viewer .poem-image-zoom {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(52 48 68 / 88%);
+  cursor: zoom-out;
+}
+
+.letter-viewer .poem-image-zoom-img {
+  max-width: 96vw;
+  max-height: 94vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.letter-viewer .poem-image-zoom-close {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  right: max(0.8rem, env(safe-area-inset-right));
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d8c9b5;
+  border-radius: 50%;
+  background: #f7f3ee;
+  color: #343044;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.letter-viewer .btn-cerrar-hoja:focus-visible,
+.letter-viewer .poem-image-expand:focus-visible,
+.letter-viewer .poem-image-error button:focus-visible,
+.letter-viewer .poem-image-zoom-close:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .letter-collection .collection-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .letter-collection .collection-lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-inline: 0.35rem;
+  }
+
+  .letter-collection .envelope-art {
+    width: min(100%, 330px);
+  }
+
+  .letter-viewer .letter-viewer-contenedor {
+    width: 96vw;
+    max-height: 96vh;
+  }
+
+  .letter-viewer .hoja-carta {
+    width: 94vw;
+    max-height: 94vh;
+    padding: 3rem 1.2rem 2rem;
+  }
+
+  .letter-viewer .poem-image-frame {
+    width: 92vw;
+    max-height: 82vh;
+    padding: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-collection .envelope-frente,
+  .letter-collection .envelope-flap-group,
+  .letter-collection .envelope-seal,
+  .letter-collection .bow-loop,
+  .letter-collection .bow-tail,
+  .letter-collection .linen-ribbon,
+  .letter-collection .pocket-paper,
+  .letter-collection .pocket-paper-lines,
+  .letter-collection .lavender-tag,
+  .letter-collection .watercolor-petal,
+  .letter-viewer .poem-image,
+  .letter-viewer .poem-image-expand {
+    transition-duration: 1ms !important;
+  }
+
+  .letter-collection .letter-single-envelope.en-reposo .letter-envelope {
+    animation: none !important;
+  }
+}
+
+.letter-collection .envelope-art--classic .seal-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--classic .envelope-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-duration: 620ms;
+}
+
+.letter-collection .letter-envelope.abierta .envelope-paper-preview {
+  opacity: 1;
+  transform: translateY(-42px);
+  transition-delay: 1.45s;
+  transition-duration: 850ms;
+}
+
+.letter-collection .envelope-art--classic[data-open='true'] .envelope-flap-group {
+  transition-delay: 720ms;
+}
+
+.letter-collection .envelope-art--linen[data-open='true'] .envelope-flap-group {
+  transition-delay: 900ms;
+}
+
+.letter-collection .envelope-art--lavender[data-open='true'] .envelope-flap-group {
+  transition-delay: 900ms;
+}
+
+.letter-collection .envelope-art--watercolor[data-open='true'] .envelope-flap-group {
+  transition-delay: 1.05s;
+}
+
+.letter-collection .letter-single-envelope {
+  width: min(88vw, 560px);
+}
+
+.letter-collection .letter-single-stage .letter-envelope {
+  width: min(88vw, 560px);
+}
+
+.letter-collection .envelope-frente:disabled {
+  opacity: 1;
+}
+
+.letter-collection .letter-loading-stage {
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.letter-collection .letter-skeleton-label {
+  margin-top: 0;
+}
+
+.letter-collection .letter-finish {
+  border: 1px solid #e8e2d8;
+  border-radius: 8px;
+  background: #fffdf9;
+  box-shadow: 0 12px 30px rgb(52 48 68 / 12%);
+}
+
+.letter-collection .letter-finish button:hover,
+.letter-collection .letter-finish button:focus-visible {
+  border-color: #b89ac0;
+  background: #e9dff0;
+}
+
+.letter-collection .letter-finish button:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+.letter-collection .letter-counter {
+  padding: 0.28rem 0.68rem;
+  border: 1px solid #e8e2d8;
+  border-radius: 999px;
+  background: rgb(255 253 249 / 86%);
+}
+
+@media (max-width: 560px) {
+  .letter-collection .letter-single-stage {
+    min-height: min(68svh, 560px);
+    padding-top: 2.5rem;
+  }
+
+  .letter-collection .letter-single-envelope,
+  .letter-collection .letter-single-stage .letter-envelope {
+    width: min(92vw, 480px);
+  }
+
+  .letter-collection .letter-single-envelope .envelope-art {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-art * {
+    transition-property: opacity !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-flap-group,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .lavender-sprig-motion,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .lavender-tag,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .watercolor-petal,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .watercolor-seal,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .linen-ribbon,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-loop,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-tail,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-knot,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-paper,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-paper-lines,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-front,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread-button,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-seal,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .seal-crack,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .seal-petal,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-paper-preview {
+    transform: none !important;
+  }
+
+  .letter-collection .letter-envelope[data-reduced-motion='true'].abierta .envelope-paper-preview {
+    transform: none;
+  }
+
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread {
+    stroke-dashoffset: 0 !important;
+  }
+}

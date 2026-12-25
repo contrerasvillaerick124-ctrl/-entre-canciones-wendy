@@ -1,0 +1,94 @@
+/* ==========================================================================
+   ENTRE CANCIONES, WENDY - Tokens de diseno (variables CSS)
+   Paleta oficial segun especificacion maestra.
+   ========================================================================== */
+
+:root {
+  /* Colores oficiales */
+  --color-marfil: #F7F3EE;
+  --color-lavanda: #E9DFF0;
+  --color-lila: #C5A9C8;
+  --color-rosa-empolvado: #EBD3D0;
+  --color-beige: #D8C9B5;
+  --color-violeta-noche: #343044;
+  --color-blanco-calido: #FFFCF8;
+  --color-texto-oscuro: #393443;
+
+  /* Semanticos (fondos interiores predominantemente claros) */
+  --color-fondo-base: var(--color-marfil);
+  --color-fondo-seccion: var(--color-blanco-calido);
+  --color-fondo-carta: var(--color-blanco-calido);
+  --color-fondo-sobre: var(--color-rosa-empolvado);
+  --color-fondo-portada: var(--color-violeta-noche);
+  --color-superficie: var(--color-marfil);
+
+  /* Texto */
+  --color-texto-primario: var(--color-texto-oscuro);
+  --color-texto-secundario: #5a5466;
+  --color-texto-suave: #8a8496;
+  --color-texto-inverso: var(--color-blanco-calido);
+  --color-texto-enfasis: var(--color-lila);
+
+  /* Bordes y divisores */
+  --color-borde: #e8e2d8;
+  --color-borde-suave: #f1ebe3;
+  --color-divisor: #dcd4c8;
+
+  /* Sombras naturales y delicadas */
+  --sombra-suave: 0 2px 8px rgba(52, 48, 68, 0.06);
+  --sombra-media: 0 8px 24px rgba(52, 48, 68, 0.08);
+  --sombra-papel: 0 10px 30px rgba(52, 48, 68, 0.10);
+  --sombra-sobre: 0 14px 34px rgba(52, 48, 68, 0.12);
+
+  /* Tipografias */
+  --font-titulos: 'Cormorant Garamond', serif;
+  --font-funcional: 'DM Sans', sans-serif;
+  --font-manuscrito: 'Caveat', cursive;
+
+  --tamano-titulo-gigante: clamp(2.5rem, 6vw + 1rem, 5rem);
+  --tamano-titulo-grande: clamp(2rem, 4vw + 1rem, 3.5rem);
+  --tamano-titulo-medio: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+  --tamano-cuerpo: clamp(1rem, 1.5vw, 1.125rem);
+  --tamano-pequeno: clamp(0.875rem, 1.5vw, 1rem);
+  --tamano-anotacion: clamp(0.75rem, 1.5vw, 0.875rem);
+
+  --linea-titulos: 1.15;
+  --linea-cuerpo: 1.6;
+  --linea-pequeno: 1.5;
+
+  /* Espaciado */
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 1rem;
+  --espacio-md: 1.5rem;
+  --espacio-lg: 2.5rem;
+  --espacio-xl: 4rem;
+
+  /* Bordes redondeados */
+  --radio-suave: 8px;
+  --radio-medio: 14px;
+  --radio-circulo: 9999px;
+
+  /* Transiciones */
+  --transicion-suave: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transicion-fluida: 400ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transicion-fisica: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index */
+  --z-base: 0;
+  --z-contenido: 10;
+  --z-navegacion: 20;
+  --z-modal: 30;
+  --z-transicion: 40;
+
+  /* Ancho maximo contenedor */
+  --ancho-contenido: 960px;
+}
+
+/* Preferencia de movimiento reducido: desactivar animaciones constantes */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicion-suave: 1ms;
+    --transicion-fluida: 1ms;
+    --transicion-fisica: 1ms;
+  }
+}

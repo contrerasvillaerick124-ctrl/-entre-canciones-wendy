@@ -1,0 +1,90 @@
+/* ==========================================================================
+   ENTRE CANCIONES, WENDY - Animaciones (keyframes)
+   Suaves, fisicas, inspiradas en objetos reales. Nada infantil ni constante.
+   ========================================================================== */
+
+/* Fondo de la portada: estrellas que parpadean suavemente */
+@keyframes parpadear {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Luna gigante: respiracion leve */
+@keyframes respirar-luna {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+  50% { transform: scale(1.02) translateY(-6px); opacity: 0.96; }
+}
+
+/* Nubes ligeras desplazandose (no usada por defecto) */
+@keyframes desplazar-nube {
+  0% { transform: translateX(-12%); }
+  100% { transform: translateX(12%); }
+}
+
+/* Giro del vinilo (usado en la experiencia musical, fase 2) */
+@keyframes girar-vinilo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Brazo del tocadiscos bajando */
+@keyframes bajar-brazo {
+  from { transform: rotate(-15deg) translateY(-4px); }
+  to { transform: rotate(-2deg) translateY(0); }
+}
+
+/* Apertura de sobre: solapa se levanta */
+@keyframes levantar-solapa {
+  from { transform: rotateX(0deg); transform-origin: top; }
+  to { transform: rotateX(-110deg); transform-origin: top; }
+}
+
+/* Hoja de carta saliendo del sobre */
+@keyframes extraer-hoja {
+  from { transform: translateY(22px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Aparicion suave de elementos */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Desvanecimiento para transicion de entrada */
+@keyframes fundir-salida {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Utilidades de animacion aplicables por clases */
+.anim-parpadear {
+  animation: parpadear 4s ease-in-out infinite;
+}
+
+.anim-respirar-luna {
+  animation: respirar-luna 6s ease-in-out infinite;
+}
+
+.anim-girar-vinilo {
+  animation: girar-vinilo 20s linear infinite;
+  animation-play-state: paused;
+}
+
+.anim-girar-vinilo.activo {
+  animation-play-state: running;
+}
+
+.anim-aparecer {
+  animation: aparecer var(--transicion-fluida) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-parpadear,
+  .anim-respirar-luna,
+  .anim-girar-vinilo,
+  .anim-aparecer {
+    animation: none !important;
+    opacity: 1;
+  }
+}

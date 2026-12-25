@@ -1,0 +1,2 @@
+-- Vacío a propósito. El contenido real se crea desde /admin o desde Supabase.
+-- NO insertes filas de ejemplo: el usuario no quiere placeholders visibles.
