@@ -7,10 +7,8 @@ interface LetterEnvelopeProps {
   carta: Pick<CartaPublica, 'id' | 'titulo' | 'descripcion' | 'fecha'>;
   abierta: boolean;
   onAbrir: () => void;
-  onCerrar: () => void;
   tamano?: 'pequeno' | 'mediano' | 'grande';
   variant?: EnvelopeVariant;
-  esDemo?: boolean;
   reducirMovimiento?: boolean;
   deshabilitado?: boolean;
 }
@@ -20,8 +18,7 @@ export function LetterEnvelope({
   abierta,
   onAbrir,
   tamano = 'mediano',
-  variant = 'classic',
-  esDemo = false,
+  variant = 'rosa',
   reducirMovimiento = false,
   deshabilitado = false,
 }: LetterEnvelopeProps) {
@@ -43,7 +40,6 @@ export function LetterEnvelope({
           {carta.fecha && <time className="envelope-fecha">{carta.fecha}</time>}
         </span>
         <span className="envelope-pista" aria-hidden="true">Toca para abrir</span>
-        {esDemo && <span className="envelope-demo">Ejemplo</span>}
       </button>
     </article>
   );

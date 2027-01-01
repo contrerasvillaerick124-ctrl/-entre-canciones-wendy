@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Play, Pause, RefreshCw } from 'lucide-react';
 import type { CancionActiva, EstadoReproduccion } from '../../hooks/useAudioPlayer';
@@ -26,11 +26,9 @@ export function VinylPlayer({
   enlaceExterno,
 }: VinylPlayerProps) {
   const girando = estado === 'reproduciendo';
+  const cargando = estado === 'cargando';
   const reducirMovimiento = useReducedMotion();
   const id = useId().replaceAll(':', '');
-  const clipId = `${id}-portada`;
-  const portadaActual = cancion?.portada;
-  const [portadaFallida, setPortadaFallida] = useState<string | null>(null);
   const rotacion = useMotionValue(0);
   const reproduciaAntes = useRef(false);
 
@@ -96,7 +94,6 @@ export function VinylPlayer({
               <stop offset="0.55" stopColor="#c5a9c8" stopOpacity="0.08" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
-            <clipPath id={clipId}><circle cx="170" cy="190" r="27" /></clipPath>
           </defs>
 
           <ellipse cx="202" cy="321" rx="158" ry="16" fill="#343044" opacity="0.13" />
@@ -121,16 +118,11 @@ export function VinylPlayer({
             ))}
             <path d="M111 112a88 88 0 0 1 94-11" fill="none" stroke={`url(#${id}-reflejo)`} strokeWidth="15" strokeLinecap="round" />
             <circle cx="170" cy="184" r="29" fill="#f7f3ee" />
-            {portadaActual && portadaFallida !== portadaActual ? (
-              <image href={portadaActual} x="143" y="157" width="54" height="54" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} onError={() => setPortadaFallida(portadaActual)} />
-            ) : (
-              <g>
-                <circle cx="170" cy="184" r="27" fill="#c5a9c8" />
-                <text x="170" y="193" textAnchor="middle" fill="#343044" fontSize="26" fontFamily="Cormorant Garamond, serif">
-                  {cancion?.titulo?.trim().charAt(0).toUpperCase() || '♪'}
-                </text>
-              </g>
-            )}
+            <circle cx="170" cy="184" r="26" fill="#c5a9c8" stroke="#f7f3ee" strokeWidth="1.4" />
+            <circle cx="170" cy="184" r="18" fill="none" stroke="#f7f3ee" strokeOpacity="0.55" strokeWidth="0.8" />
+            <text x="170" y="193" textAnchor="middle" fill="#343044" fontSize="26" fontFamily="Cormorant Garamond, serif">
+              {cancion?.titulo?.trim().charAt(0).toUpperCase() || '♪'}
+            </text>
             <circle cx="170" cy="184" r="3.5" fill="#343044" />
             <circle cx="170" cy="184" r="1.2" fill="#f7f3ee" />
           </motion.g>
@@ -170,7 +162,7 @@ export function VinylPlayer({
               </button>
             ) : (
               <>
-                <button type="button" aria-label={girando ? 'Pausar' : 'Reproducir'} className="btn-toggle"
+                <button type="button" aria-label={cargando ? 'Cargando cancion' : girando ? 'Pausar' : 'Reproducir'} className="btn-toggle"
                   disabled={!esReproducible} onClick={onToggle}>
                   {girando ? <Pause size={20} /> : <Play size={20} />}
                 </button>
@@ -182,7 +174,7 @@ export function VinylPlayer({
         ) : <span className="estado-sin-cancion">Selecciona una cancion</span>}
       </div>
 
-      {cancion && <div className="vinyl-info"><div className="vinyl-titulo">{cancion.titulo}</div><div className="vinyl-artista">{cancion.artista}</div></div>}
+      {cancion && <div className="vinyl-info"><div className="vinyl-titulo">{cancion.titulo}</div><div className="vinyl-artista" aria-live="polite">{cargando ? 'Cargando…' : cancion.artista}</div></div>}
     </div>
   );
 }

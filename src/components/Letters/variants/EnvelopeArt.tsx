@@ -1,9 +1,10 @@
 import type { EnvelopeArtProps, EnvelopeVariant } from './types';
-import { ClassicEnvelopeArt } from './ClassicEnvelopeArt';
-import { LinenEnvelopeArt } from './LinenEnvelopeArt';
-import { PocketEnvelopeArt } from './PocketEnvelopeArt';
-import { LavenderEnvelopeArt } from './LavenderEnvelopeArt';
-import { WatercolorEnvelopeArt } from './WatercolorEnvelopeArt';
+import { RosaEnvelopeArt } from './RosaEnvelopeArt';
+import { RosaCarmesiEnvelopeArt } from './RosaCarmesiEnvelopeArt';
+import { GirasolEnvelopeArt } from './GirasolEnvelopeArt';
+import { TulipanEnvelopeArt } from './TulipanEnvelopeArt';
+import { IrisEnvelopeArt } from './IrisEnvelopeArt';
+import { LirioEnvelopeArt } from './LirioEnvelopeArt';
 
 interface Props extends EnvelopeArtProps {
   variant: EnvelopeVariant;
@@ -11,11 +12,12 @@ interface Props extends EnvelopeArtProps {
 
 export function EnvelopeArt({ variant, abierta, titulo }: Props) {
   switch (variant) {
-    case 'linen': return <LinenEnvelopeArt abierta={abierta} />;
-    case 'pocket': return <PocketEnvelopeArt abierta={abierta} />;
-    case 'lavender': return <LavenderEnvelopeArt abierta={abierta} titulo={titulo} />;
-    case 'watercolor': return <WatercolorEnvelopeArt abierta={abierta} />;
-    default: return <ClassicEnvelopeArt abierta={abierta} />;
+    case 'lirio': return <LirioEnvelopeArt abierta={abierta} titulo={titulo} />;
+    case 'carmesi': return <RosaCarmesiEnvelopeArt abierta={abierta} titulo={titulo} />;
+    case 'girasol': return <GirasolEnvelopeArt abierta={abierta} titulo={titulo} />;
+    case 'tulipan': return <TulipanEnvelopeArt abierta={abierta} titulo={titulo} />;
+    case 'iris': return <IrisEnvelopeArt abierta={abierta} titulo={titulo} />;
+    default: return <RosaEnvelopeArt abierta={abierta} titulo={titulo} />;
   }
 }
 

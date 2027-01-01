@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Plus, Music, Mail, Image, BookOpen, Upload } from 'lucide-react';
 import { useCanciones } from '../../hooks/useCanciones';
 import { useCartas } from '../../hooks/useCartas';
+import { useAlbumes } from '../../hooks/useAlbumes';
 import { useRecuerdos } from '../../hooks/useRecuerdos';
 import { useCartaFinal } from '../../hooks/useCartaFinal';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
@@ -37,10 +38,11 @@ function StatCard({ title, total, published, icon, href, actionLabel }: StatCard
 export function Dashboard() {
   const { data: canciones, loading: cancionesLoading } = useCanciones({ incluirNoPublicados: true });
   const { data: cartas, loading: cartasLoading } = useCartas({ incluirNoPublicados: true });
+  const { data: albumes, loading: albumesLoading } = useAlbumes({ incluirNoPublicados: true });
   const { data: recuerdos, loading: recuerdosLoading } = useRecuerdos({ incluirNoPublicados: true });
   const { data: cartaFinal, loading: cartaFinalLoading } = useCartaFinal();
 
-  const loading = cancionesLoading || cartasLoading || recuerdosLoading || cartaFinalLoading;
+  const loading = cancionesLoading || cartasLoading || albumesLoading || recuerdosLoading || cartaFinalLoading;
 
   const stats = [
     {
@@ -58,6 +60,14 @@ export function Dashboard() {
       icon: <Mail size={28} aria-hidden="true" />,
       href: '/admin/cartas',
       actionLabel: 'Añadir carta',
+    },
+    {
+      title: 'Álbumes',
+      total: albumes.length,
+      published: albumes.filter(a => a.publicado).length,
+      icon: <BookOpen size={28} aria-hidden="true" />,
+      href: '/admin/albumes',
+      actionLabel: 'Nuevo álbum',
     },
     {
       title: 'Recuerdos',
@@ -106,10 +116,6 @@ export function Dashboard() {
             <Upload size={20} aria-hidden="true" />
             <span>Importar canciones</span>
           </Link>
-          <Link to="/admin/importar-poemas" className="admin-dashboard__action-link">
-            <Upload size={20} aria-hidden="true" />
-            <span>Importar poemas</span>
-          </Link>
           <Link to="/admin/canciones" className="admin-dashboard__action-link">
             <Plus size={20} aria-hidden="true" />
             <span>Añadir canción</span>
@@ -117,6 +123,14 @@ export function Dashboard() {
           <Link to="/admin/cartas" className="admin-dashboard__action-link">
             <Plus size={20} aria-hidden="true" />
             <span>Añadir carta</span>
+          </Link>
+          <Link to="/admin/albumes" className="admin-dashboard__action-link">
+            <Plus size={20} aria-hidden="true" />
+            <span>Nuevo álbum</span>
+          </Link>
+          <Link to="/admin/subir-album" className="admin-dashboard__action-link">
+            <Upload size={20} aria-hidden="true" />
+            <span>Subir álbum (varias fotos)</span>
           </Link>
           <Link to="/admin/recuerdos" className="admin-dashboard__action-link">
             <Plus size={20} aria-hidden="true" />

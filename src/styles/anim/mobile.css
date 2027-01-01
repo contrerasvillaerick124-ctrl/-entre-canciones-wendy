@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Ajustes solo para móvil. NO afecta escritorio (>= 769px).
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .app,
+  .app-main {
+    overflow-x: clip;
+  }
+
+  /* Reserva espacio para la barra fija del reproductor + safe area */
+  .app-main {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 640px) {
+  /* ------------------------------------------------------------------
+     Barra del reproductor: compacta, fija, una fila
+     ------------------------------------------------------------------ */
+  .player-bar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .player-bar-contenido {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    min-height: 64px;
+    flex-wrap: nowrap;
+  }
+
+  .player-bar-portada,
+  .player-bar-portada-placeholder {
+    width: 44px;
+    height: 44px;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  .player-bar-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .player-bar-titulo,
+  .player-bar-artista,
+  .player-bar-vacio {
+    text-align: left;
+  }
+
+  .player-bar-titulo {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .player-bar-artista,
+  .player-bar-vacio {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .player-bar-controles {
+    width: auto;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .player-bar-controles .player-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+
+  .player-bar-controles .player-btn-toggle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  /* Volumen oculto en móvil (volumen físico del teléfono) */
+  .player-bar-volumen {
+    display: none !important;
+  }
+
+  /* Progreso como línea fina en el borde superior de la barra */
+  .player-bar-progreso {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px !important;
+    margin-top: 0 !important;
+    border-radius: 0;
+    overflow: visible !important;
+  }
+
+  .player-bar-progreso .progreso-pista {
+    height: 100%;
+  }
+
+  /* ------------------------------------------------------------------
+     Menú superior
+     ------------------------------------------------------------------ */
+  .nav.nav .nav-contenedor {
+    min-height: 52px;
+    gap: 0.15rem 0.45rem;
+    padding: 0.45rem 0.75rem 0.4rem;
+  }
+
+  .nav .nav-logo {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  /* Un solo botón Entrar visible en inicio (el del contenido) */
+  .nav .nav-entrar {
+    display: none !important;
+  }
+
+  .nav .nav-lista {
+    display: flex !important;
+    gap: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.1rem 0.1rem 0.15rem;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+
+  .nav .nav-lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav .nav-item {
+    scroll-snap-align: center;
+    min-height: 38px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------
+     Inicio / Welcome
+     ------------------------------------------------------------------ */
+  .welcome {
+    min-height: calc(100dvh - 78px);
+  }
+
+  .welcome-contenido {
+    min-height: calc(100dvh - 78px);
+    padding-top: calc(148px + env(safe-area-inset-top));
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    gap: 0.85rem;
+    justify-content: flex-start;
+  }
+
+  .welcome-hero {
+    padding-top: 0.15rem;
+    gap: 0.45rem;
+  }
+
+  .welcome-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    max-width: 100%;
+  }
+
+  .welcome-titulo {
+    font-size: clamp(3.4rem, 15vw, 4.8rem);
+    line-height: 0.9;
+  }
+
+  .welcome-subtitulo {
+    max-width: 16ch;
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+  }
+
+  .welcome-vinilo {
+    width: min(70vw, 260px);
+    margin: 0.2rem auto 0;
+  }
+
+  .welcome-acciones {
+    margin-top: 0.1rem;
+  }
+
+  .welcome-boton {
+    min-height: 44px;
+  }
+
+  /* Botón compartir: discreto arriba, sin tapar el hero */
+  .welcome-compartir {
+    top: calc(104px + env(safe-area-inset-top));
+    right: 14px;
+  }
+
+  .welcome-boton-compartir {
+    min-height: 36px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+
+  .welcome-nota {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    font-size: 0.64rem;
+    padding: 0 20px;
+  }
+
+  /* ------------------------------------------------------------------
+     Música
+     ------------------------------------------------------------------ */
+  .seccion-musica,
+  .musica-header,
+  .musica-contenido,
+  .musica-vinilo,
+  .musica-coleccion {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .musica-header {
+    margin-bottom: 1rem;
+    padding: 0 16px;
+  }
+
+  .musica-titulo {
+    font-size: 28px;
+    margin-bottom: 0.25rem;
+  }
+
+  .musica-subtitulo {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .musica-contenido {
+    padding: 0 16px;
+    gap: 1.25rem;
+  }
+
+  .musica-vinilo .vinyl-player,
+  .musica-vinilo .vinyl-base,
+  .musica-vinilo .vinyl-svg {
+    max-width: min(72vw, 280px);
+  }
+
+  .musica-vinilo .vinyl-base {
+    width: min(72vw, 280px);
+  }
+
+  .cancion-item,
+  .coleccion-item,
+  .track-item {
+    min-height: 48px;
+  }
+
+  .cancion-titulo,
+  .track-titulo {
+    font-size: 14px;
+  }
+
+  .cancion-artista,
+  .track-artista {
+    font-size: 13px;
+  }
+
+  /* ------------------------------------------------------------------
+     Cartas
+     ------------------------------------------------------------------ */
+  .letter-collection {
+    padding: 0 12px;
+    overflow-x: clip;
+  }
+
+  .letter-collection .collection-header {
+    margin-bottom: 0.2rem;
+  }
+
+  .letter-collection .collection-titulo {
+    font-size: 26px;
+    margin-bottom: 0.15rem;
+  }
+
+  .letter-collection .collection-subtitulo {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .letter-collection .letter-single-stage {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    padding: 1.9rem 0 0.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: clip;
+    overflow-y: visible;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .letter-collection .letter-counter {
+    position: absolute;
+    top: 0.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .letter-collection .letter-single-envelope {
+    width: min(92vw, 440px);
+    max-width: calc(100% - 64px);
+    margin: 0 auto;
+    align-self: center;
+    box-sizing: border-box;
+  }
+
+  .letter-collection .letter-envelope,
+  .letter-collection .envelope-frente {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .letter-collection .envelope-art {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .letter-collection .envelope-pista {
+    margin-top: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .letter-collection .letter-nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    z-index: 6;
+    top: 46%;
+  }
+
+  .letter-collection .letter-nav--prev { left: 0; }
+  .letter-collection .letter-nav--next { right: 0; }
+
+  /* Visor de poema abierto: respetar barra */
+  .letter-viewer {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .letter-viewer .hoja-carta,
+  .letter-viewer .letter-viewer__panel {
+    max-height: calc(100dvh - 78px - env(safe-area-inset-bottom) - 16px);
+    overflow-y: auto;
+  }
+
+  /* ------------------------------------------------------------------
+     Recuerdos / álbumes
+     ------------------------------------------------------------------ */
+  .seccion-recuerdos--tendedero {
+    padding: 1.25rem 0 calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .mem-tendedero {
+    padding: 0 14px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .mem-cabecera {
+    margin-bottom: 1rem;
+  }
+
+  .memories-header .collection-titulo,
+  .mem-cabecera .collection-titulo {
+    font-size: 26px;
+    margin-bottom: 0.2rem;
+  }
+
+  .memories-header .collection-subtitulo,
+  .mem-cabecera .collection-subtitulo {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mem-album-cover,
+  .mem-album-view__pagina,
+  .mem-album-view__tapa {
+    width: min(72vw, 300px);
+  }
+
+  .mem-album-view__barra {
+    gap: 0.5rem;
+    padding: 0 2px;
+  }
+
+  .mem-album-view__volver {
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.84rem;
+  }
+
+  .mem-album-view__titulo {
+    font-size: 1.35rem;
+  }
+
+  .mem-linea__fotos {
+    gap: 0.75rem;
+  }
+
+  .mem-linea__hueco {
+    flex-basis: min(42vw, 180px);
+  }
+
+  .mem-tendedero__lista {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  /* ------------------------------------------------------------------
+     General móvil
+     ------------------------------------------------------------------ */
+  .seccion-interior {
+    overflow-x: clip;
+    overflow-y: visible;
+    max-width: 100%;
+  }
+
+  .app-main,
+  .seccion-musica,
+  .seccion-cartas,
+  .seccion-recuerdos,
+  .seccion-final-letter {
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .nav .nav-lista {
+    scroll-behavior: auto;
+  }
+}

@@ -6,8 +6,9 @@ const NAV_ITEMS = [
   { path: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/admin/canciones', label: 'Canciones', icon: Music },
   { path: '/admin/importar', label: 'Importar', icon: Upload },
-  { path: '/admin/importar-poemas', label: 'Importar poemas', icon: Upload },
   { path: '/admin/cartas', label: 'Cartas', icon: Mail },
+  { path: '/admin/albumes', label: 'Álbumes', icon: BookOpen },
+  { path: '/admin/subir-album', label: 'Subir álbum', icon: Upload },
   { path: '/admin/recuerdos', label: 'Recuerdos', icon: Image },
   { path: '/admin/carta-final', label: 'Carta Final', icon: BookOpen },
 ];

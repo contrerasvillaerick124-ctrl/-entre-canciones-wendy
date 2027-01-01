@@ -1,0 +1,246 @@
+/* Admin de álbumes y carga múltiple de fotos */
+
+.admin-album__sin-portada {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-suave);
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo-seccion);
+  color: var(--color-texto-suave);
+}
+
+.admin-album__subtitulo {
+  margin-top: 0.15rem;
+  color: var(--color-texto-suave);
+  font-family: var(--font-manuscrito);
+  font-size: 0.95rem;
+}
+
+.admin-album__badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radio-circulo);
+  font-size: 0.75rem;
+}
+
+.admin-album__badge--si {
+  background: var(--color-lavanda);
+  color: var(--color-texto-primario);
+}
+
+.admin-album__badge--no {
+  background: var(--color-fondo-seccion);
+  color: var(--color-texto-secundario);
+}
+
+.admin-filtro-album {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+}
+
+.admin-filtro-album select {
+  min-width: 220px;
+}
+
+.admin-subir-album {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-subir-album__bloque h2 {
+  margin: 0 0 0.85rem;
+  color: var(--color-texto-primario);
+  font-family: var(--font-titulos);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.admin-subir-album__modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.admin-subir-album__modos label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.admin-subir-album__campos {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 480px;
+}
+
+.admin-subir-album__dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 2px dashed var(--color-lila);
+  border-radius: var(--radio-suave);
+  background: var(--color-fondo-seccion);
+  color: var(--color-texto-secundario);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transicion-suave), border-color var(--transicion-suave);
+}
+
+.admin-subir-album__dropzone--activo,
+.admin-subir-album__dropzone:hover {
+  background: var(--color-lavanda);
+  border-color: var(--color-texto-secundario);
+}
+
+.admin-subir-album__dropzone p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-texto-primario);
+}
+
+.admin-subir-album__dropzone span {
+  font-size: 0.8rem;
+}
+
+.admin-subir-album__pista {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  color: var(--color-texto-suave);
+}
+
+.admin-subir-album__progreso {
+  height: 8px;
+  margin-bottom: 1rem;
+  border-radius: var(--radio-circulo);
+  background: var(--color-fondo-seccion);
+  overflow: hidden;
+}
+
+.admin-subir-album__progreso > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-lila);
+  transition: width 250ms ease;
+}
+
+.admin-subir-album__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-subir-album__fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-suave);
+  background: var(--color-blanco-calido);
+}
+
+.admin-subir-album__fila--error {
+  border-color: var(--color-rosa-empolvado);
+}
+
+.admin-subir-album__mini {
+  width: 58px;
+  height: 72px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: var(--radio-suave);
+  border: 1px solid var(--color-borde);
+}
+
+.admin-subir-album__detalles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.admin-subir-album__detalles > strong {
+  display: block;
+  overflow: hidden;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-subir-album__entradas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.admin-subir-album__entradas input {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.admin-subir-album__entradas input:first-child {
+  flex: 1 1 180px;
+}
+
+.admin-subir-album__error {
+  display: block;
+  margin-top: 0.4rem;
+  color: #a4544f;
+  font-size: 0.78rem;
+}
+
+.admin-subir-album__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  color: var(--color-texto-secundario);
+}
+
+.admin-subir-album__fila--subido .admin-subir-album__estado {
+  color: #5b7a5e;
+}
+
+.admin-subir-album__fila--error .admin-subir-album__estado {
+  color: #a4544f;
+}
+
+.admin-subir-album__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.admin-subir-album__resumen {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 640px) {
+  .admin-subir-album__fila {
+    flex-wrap: wrap;
+  }
+
+  .admin-subir-album__estado {
+    margin-left: auto;
+  }
+}

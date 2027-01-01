@@ -1,111 +1,82 @@
-import { useState } from 'react';
-import { Calendar } from 'lucide-react';
+/* ==========================================================================
+   ENTRE CANCIONES, WENDY - MemoryAlbum
 
+   Orquesta los álbumes publicados y sus fotos. Los álbumes sin fotos
+   publicadas no se muestran; las fotos sin álbum forman "Otros recuerdos".
+   ========================================================================== */
+
+import { useMemo, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+
+import { useAlbumes } from '../../hooks/useAlbumes';
 import { useRecuerdos } from '../../hooks/useRecuerdos';
-import { toRecuerdoPublico } from '../../lib/adapters';
-import { MemoryCard } from './MemoryCard';
-import { MemoryViewer } from './MemoryViewer';
+import { toAlbumPublico, toRecuerdoPublico, type AlbumPublico } from '../../lib/adapters';
 import { PublicState } from '../public/PublicState';
+import { AlbumShelf } from './AlbumShelf';
+import { AlbumView } from './AlbumView';
 import '../../styles/anim/memories.css';
 
 export function MemoryAlbum() {
-  const { data: recuerdos, loading, error, refetch } = useRecuerdos();
-  const lista = (recuerdos ?? []).map(toRecuerdoPublico);
-  const [abierto, setAbierto] = useState<typeof lista[0] | null>(null);
+  const {
+    data: albumesDb,
+    loading: cargandoAlbumes,
+    error: errorAlbumes,
+    refetch: recargarAlbumes,
+  } = useAlbumes();
+  const {
+    data: recuerdosDb,
+    loading: cargandoFotos,
+    error: errorFotos,
+    refetch: recargarFotos,
+  } = useRecuerdos();
+  const [albumActivo, setAlbumActivo] = useState<AlbumPublico | null>(null);
 
-  const abrir = (r: typeof lista[0]) => setAbierto(r);
-  const cerrar = () => setAbierto(null);
+  const albumes = useMemo(() => {
+    const fotos = (recuerdosDb ?? []).map(toRecuerdoPublico);
+    const visibles: AlbumPublico[] = [];
 
-  const indiceActual = abierto ? lista.findIndex((r) => r.id === abierto.id) : -1;
-  const tieneAnterior = indiceActual > 0;
-  const tieneSiguiente = indiceActual >= 0 && indiceActual < lista.length - 1;
+    for (const album of albumesDb ?? []) {
+      const delAlbum = fotos.filter((foto) => foto.albumId === album.id);
+      if (delAlbum.length > 0) visibles.push(toAlbumPublico(album, delAlbum));
+    }
 
-  const irAnterior = () => {
-    if (indiceActual > 0) setAbierto(lista[indiceActual - 1]);
-  };
+    const sinAlbum = fotos.filter((foto) => !foto.albumId);
+    if (sinAlbum.length > 0) {
+      visibles.push({
+        id: '__otros-recuerdos__',
+        titulo: 'Otros recuerdos',
+        subtitulo: null,
+        portadaUrl: sinAlbum[0].imagen,
+        fotos: sinAlbum,
+      });
+    }
 
-  const irSiguiente = () => {
-    if (indiceActual < lista.length - 1) setAbierto(lista[indiceActual + 1]);
-  };
+    return visibles;
+  }, [albumesDb, recuerdosDb]);
 
-  const variaciones: Array<{ rotacion: number; desplazamientoY: number }> = [
-    { rotacion: -2, desplazamientoY: 0 },
-    { rotacion: 1.5, desplazamientoY: -8 },
-    { rotacion: -1, desplazamientoY: 6 },
-    { rotacion: 0.5, desplazamientoY: -4 },
-    { rotacion: -3, desplazamientoY: 2 },
-    { rotacion: 2, desplazamientoY: -6 },
-    { rotacion: -0.5, desplazamientoY: 4 },
-    { rotacion: 1, desplazamientoY: -2 },
-  ];
-
-  const recuerdosConFecha = lista.filter((r) => r.fecha).sort((a, b) => (a.fecha ?? '').localeCompare(b.fecha ?? ''));
+  const loading = cargandoAlbumes || cargandoFotos;
+  const error = errorAlbumes || errorFotos;
+  const recargar = () => Promise.all([recargarAlbumes(), recargarFotos()]).then(() => undefined);
 
   return (
-    <section className="memory-album" aria-label="Album de recuerdos">
-      <div className="contenedor">
-        <header className="album-header">
-          <h1 className="album-titulo">Nuestros recuerdos</h1>
-          <p className="album-subtitulo">Pequeños momentos que merecen quedarse.</p>
-        </header>
-
-        {recuerdosConFecha.length > 0 && (
-          <div className="album-linea-temporal" aria-label="Linea temporal de recuerdos">
-            <div className="linea-temporal-eje" />
-            {recuerdosConFecha.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                className="linea-temporal-punto"
-                onClick={() => setAbierto(r)}
-                aria-label={`${r.titulo}, ${new Date(r.fecha ?? '').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}`}
-              >
-                <span className="punto-marcador" aria-hidden="true" />
-                <span className="punto-fecha">
-                  <Calendar size={10} aria-hidden="true" />
-                  {new Date(r.fecha ?? '').toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' })}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <PublicState loading={loading} error={error} empty={lista.length === 0} onRetry={refetch}>
-          <div className="album-paginas">
-            <div className="album-grid" role="list" aria-label="Coleccion de fotografias">
-              {lista.map((recuerdo, i) => {
-                const variacion = variaciones[i % variaciones.length];
-                return (
-                  <div
-                    key={recuerdo.id}
-                    className="album-item"
-                    role="listitem"
-                    style={{
-                      transform: `rotate(${variacion.rotacion}deg) translateY(${variacion.desplazamientoY}px)`,
-                    }}
-                  >
-                    <MemoryCard
-                      recuerdo={recuerdo as never}
-                      onClick={() => abrir(recuerdo)}
-                      indice={i}
-                      esPlaceholder={false}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </PublicState>
-
-        <MemoryViewer
-          recuerdo={abierto as never}
-          onCerrar={cerrar}
-          onAnterior={irAnterior}
-          onSiguiente={irSiguiente}
-          tieneAnterior={tieneAnterior}
-          tieneSiguiente={tieneSiguiente}
-        />
-      </div>
+    <section className="memory-album mem-tendedero" aria-label="Álbumes de recuerdos">
+      <PublicState loading={loading} error={error} empty={albumes.length === 0} onRetry={recargar}>
+        <AnimatePresence mode="wait" initial={false}>
+          {albumActivo ? (
+            <AlbumView
+              key={`vista-${albumActivo.id}`}
+              album={albumActivo}
+              onVolver={() => setAlbumActivo(null)}
+            />
+          ) : (
+            <AlbumShelf
+              key="estanteria"
+              albumes={albumes}
+              onAbrir={setAlbumActivo}
+            />
+          )}
+        </AnimatePresence>
+      </PublicState>
     </section>
   );
 }

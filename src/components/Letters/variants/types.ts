@@ -1,4 +1,4 @@
-export type EnvelopeVariant = 'classic' | 'linen' | 'pocket' | 'lavender' | 'watercolor';
+export type EnvelopeVariant = 'rosa' | 'carmesi' | 'girasol' | 'tulipan' | 'iris' | 'lirio';
 
 export interface EnvelopeArtProps {
   abierta: boolean;

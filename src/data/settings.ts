@@ -40,7 +40,7 @@ export const AUDIO = {
 export const PORTADA = {
   titulo: 'WENDY',
   subtitulo: 'Entre canciones',
-  bienvenida: 'Un espacio tranquilo de musica, cartas y recuerdos.',
+  bienvenida: 'Sonríe, hermosa, que alguien te quiere',
   botonEntrar: 'Entrar',
 };
 

@@ -1,173 +1,222 @@
-.letter-collection .collection-lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(1rem, 3vw, 2.25rem);
-  padding: 1.25rem 0.75rem 2rem;
-}
+/* ==========================================================================
+   Cartas: carrusel de un sobre, 6 diseños florales, apertura y visor.
+   Paleta: marfil #F7F3EE, lavanda #E9DFF0, lila #C5A9C8,
+   rosa empolvado #EBD3D0, beige #D8C9B5. Texto: violeta #343044.
+   ========================================================================== */
 
-.letter-collection .collection-item {
-  display: grid;
-  min-width: 0;
-  list-style: none;
-  transform-origin: 50% 15%;
-}
-
-.letter-collection .collection-item-inner {
-  transform-origin: 50% 15%;
-}
-
-.letter-collection .rotacion--uno { transform: rotate(-2.4deg); }
-.letter-collection .rotacion--dos { transform: rotate(1.7deg); }
-.letter-collection .rotacion--tres { transform: rotate(-1.1deg); }
-.letter-collection .rotacion--cuatro { transform: rotate(2.6deg); }
-.letter-collection .rotacion--cinco { transform: rotate(-1.8deg); }
-.letter-collection .rotacion--seis { transform: rotate(0.8deg); }
-.letter-collection .rotacion--siete { transform: rotate(2.1deg); }
-.letter-collection .rotacion--ocho { transform: rotate(-0.5deg); }
-
-.letter-collection .collection-sobrelay {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.letter-collection .item-wrapper {
-  width: 100%;
-}
-
-.letter-collection .letter-envelope {
-  width: 100%;
-  display: block;
-  border-radius: 8px;
+.letter-collection .collection-contenido {
+  gap: clamp(1rem, 3vw, 1.75rem);
 }
 
 .letter-collection .letter-single-stage {
   position: relative;
   display: grid;
-  min-height: min(72svh, 650px);
+  min-height: min(70svh, 640px);
   place-items: center;
-  padding: 2.8rem 0 1.25rem;
+  padding: 3rem clamp(2.75rem, 9vw, 4.5rem) 1.5rem;
 }
 
 .letter-collection .letter-single-envelope {
   display: grid;
-  width: min(88vw, 560px);
-  min-height: 330px;
+  width: min(100%, 560px);
   place-items: center;
   transform-origin: 50% 20%;
 }
 
 .letter-collection .letter-single-envelope .letter-envelope {
-  width: min(88vw, 560px);
+  width: 100%;
   margin: 0 auto;
+  border-radius: 8px;
 }
 
-.letter-collection .letter-counter {
-  position: absolute;
-  top: 0.6rem;
-  right: clamp(0.25rem, 3vw, 1rem);
-  margin: 0;
-  color: #8a8496;
-  font-family: var(--font-funcional);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-}
-
-.letter-collection .letter-single-envelope.en-reposo {
-  animation: none;
+.letter-collection .letter-envelope {
+  width: 100%;
+  display: block;
 }
 
 .letter-collection .letter-single-envelope.en-reposo .letter-envelope {
-  animation: sobre-respirar 7.5s ease-in-out infinite;
+  animation: sobre-flotar 7.5s ease-in-out infinite;
 }
 
-.letter-collection .letter-single-stage .envelope-art {
-  width: min(100%, 560px);
+@keyframes sobre-flotar {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(-6px) rotate(0.4deg); }
 }
 
-.letter-collection .letter-single-stage .letter-envelope {
-  width: min(88vw, 560px);
-}
-
-.letter-collection .letter-single-stage .envelope-frente {
+.letter-collection .envelope-frente {
+  position: relative;
+  display: flex;
   width: 100%;
-  padding: 0.6rem 0.75rem 1rem;
+  min-height: 0;
+  aspect-ratio: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0.5rem 0.5rem 0.75rem;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #343044;
+  text-align: center;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.letter-collection .letter-single-stage .envelope-art {
-  max-width: 560px;
-  filter: drop-shadow(0 15px 22px rgb(52 48 68 / 15%));
-}
-
-.letter-collection .letter-single-stage .envelope-etiqueta {
-  width: min(100%, 500px);
-  margin-top: -0.5rem;
-}
-
-.letter-collection .letter-single-stage .envelope-titulo {
-  font-family: var(--font-manuscrito);
-  font-size: clamp(2rem, 5.5vw, 3.25rem);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.letter-collection .letter-single-stage .envelope-subtitulo {
-  max-width: 36ch;
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-}
-
-.letter-collection .letter-single-stage .envelope-pista {
-  right: 1.7rem;
-  bottom: 1.1rem;
-  opacity: 0.82;
-  font-size: 0.88rem;
-  letter-spacing: 0.03em;
-}
-
-.letter-collection .letter-single-stage .envelope-pista {
-  right: 1.8rem;
-  bottom: 1.2rem;
-  color: #5a5466;
-  font-family: var(--font-manuscrito);
-  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-  letter-spacing: 0.02em;
+.letter-collection .letter-envelope:hover .envelope-frente {
+  transform: translateY(-4px);
 }
 
 .letter-collection .envelope-frente:disabled {
   cursor: default;
+  opacity: 1;
 }
 
-.letter-collection .letter-loading-stage {
-  display: grid;
-  min-height: min(72svh, 650px);
-  place-items: center;
-  padding: 2rem 0;
+.letter-collection .envelope-art {
+  display: block;
+  width: min(100%, 540px);
+  height: auto;
+  overflow: visible;
+  perspective: 900px;
+  filter: drop-shadow(0 15px 22px rgb(52 48 68 / 14%));
 }
 
-.letter-collection .letter-envelope-skeleton {
-  width: min(88vw, 560px);
-  aspect-ratio: 280 / 190;
-  border: 1px solid rgb(216 201 181 / 70%);
-  border-radius: 8px;
-  background: linear-gradient(145deg, #f7f3ee 8%, #e9dff0 48%, #f7f3ee 88%);
-  box-shadow: 0 14px 34px rgb(52 48 68 / 12%);
+.letter-collection .envelope-etiqueta {
+  display: flex;
+  width: min(100%, 470px);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: -0.4rem;
+  padding: 0.2rem 0.5rem 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1.1;
 }
 
-.letter-collection .letter-skeleton-label {
-  width: min(42vw, 190px);
-  height: 13px;
-  margin-top: -1.3rem;
+.letter-collection .envelope-titulo {
+  max-width: 100%;
+  overflow: hidden;
+  color: #343044;
+  font-family: var(--font-manuscrito);
+  font-size: clamp(1.85rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.letter-collection .envelope-subtitulo {
+  display: -webkit-box;
+  max-width: 36ch;
+  overflow: hidden;
+  color: #5a5466;
+  font-family: var(--font-manuscrito);
+  font-size: clamp(1.15rem, 2.7vw, 1.55rem);
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.letter-collection .envelope-fecha {
+  margin-top: 0.2rem;
+  color: #8a8496;
+  font-family: var(--font-funcional);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.letter-collection .envelope-pista {
+  right: auto;
+  bottom: auto;
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgb(216 201 181 / 65%);
   border-radius: 999px;
-  background: #e9dff0;
-  opacity: 0.72;
+  background: rgb(247 243 238 / 88%);
+  color: #5a5466;
+  font-family: var(--font-funcional);
+  font-size: clamp(0.76rem, 2vw, 0.86rem);
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.letter-collection .letter-envelope:hover .envelope-pista {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.letter-collection .letter-envelope.abierta .envelope-pista {
+  opacity: 0;
+}
+
+.letter-collection .letter-counter {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid #e8e2d8;
+  border-radius: 999px;
+  background: rgb(255 253 249 / 88%);
+  color: #8a8496;
+  font-family: var(--font-funcional);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.letter-collection .letter-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(216 201 181 / 75%);
+  border-radius: 50%;
+  background: rgb(247 243 238 / 92%);
+  color: #343044;
+  cursor: pointer;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter-collection .letter-nav:hover {
+  background: #e9dff0;
+  transform: translateY(-2px);
+}
+
+.letter-collection .letter-nav:focus-visible {
+  outline: 3px solid #c5a9c8;
+  outline-offset: 3px;
+}
+
+.letter-collection .letter-nav--prev { left: 0; }
+.letter-collection .letter-nav--next { right: 0; }
 
 .letter-collection .letter-finish {
   display: grid;
-  min-height: min(68svh, 580px);
+  min-height: min(66svh, 580px);
   place-content: center;
   justify-items: center;
-  gap: 1.2rem;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+  padding: clamp(2rem, 6vw, 3.5rem) 1.25rem;
+  border: 1px solid #e8e2d8;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: 0 12px 30px rgb(52 48 68 / 12%);
   text-align: center;
 }
 
@@ -185,13 +234,19 @@
 
 .letter-collection .letter-finish button {
   min-height: 46px;
-  padding: 0.65rem 1.3rem;
+  padding: 0.65rem 1.35rem;
   border: 1px solid #c5a9c8;
   border-radius: 999px;
   background: #e9dff0;
   color: #343044;
   font-family: var(--font-funcional);
   cursor: pointer;
+  transition: background 200ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-collection .letter-finish button:hover {
+  background: #dccce8;
+  transform: translateY(-2px);
 }
 
 .letter-collection .letter-finish button:focus-visible {
@@ -199,760 +254,947 @@
   outline-offset: 3px;
 }
 
-.letter-collection .envelope-frente {
-  position: relative;
+/* --------------------------------------------------------------------------
+   Piezas SVG comunes de los sobres
+   -------------------------------------------------------------------------- */
+
+.letter-collection .env-sombra {
+  fill: #343044;
+  opacity: 0.09;
+}
+
+.letter-collection .env-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 50px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 640ms;
+}
+
+.letter-collection .env-solapa-linea {
+  fill: none;
+  stroke: #fffaf5;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.letter-collection .env-lado--izq,
+.letter-collection .env-lado--der,
+.letter-collection .env-bolsillo {
+  stroke: rgb(216 201 181 / 55%);
+  stroke-width: 0.7;
+}
+
+.letter-collection .env-hoja {
+  fill: #fffdf8;
+  stroke: #e3d9cc;
+  stroke-width: 0.8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translateY(24px) scale(0.94);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms, opacity 420ms ease 1040ms;
+}
+
+.letter-collection .envelope-art[data-open='true'] .env-hoja {
+  opacity: 1;
+  transform: translateY(-34px) scale(1.04);
+}
+
+.letter-collection .envelope-art[data-open='true'] .env-solapa-grupo {
+  transform: perspective(800px) rotateX(174deg);
+}
+
+.letter-collection .env-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, opacity 460ms ease 200ms;
+}
+
+/* --------------------------------------------------------------------------
+   Rosa coral vintage (carta 06): presión del sello, solapa 3D, solapas
+   laterales, hoja que asoma, capullos que se abren y pétalos que flotan.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .rs-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 48px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 560ms, opacity 200ms ease 980ms;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(172deg);
+}
+
+.letter-collection .rs-lado {
+  transform-box: fill-box;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 840ms, opacity 460ms ease 840ms;
+}
+
+.letter-collection .rs-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .rs-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-lado--izq {
+  opacity: 0;
+  transform: translateX(-24px) rotate(-8deg);
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-lado--der {
+  opacity: 0;
+  transform: translateX(24px) rotate(8deg);
+}
+
+.letter-collection .rs-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.93);
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms, opacity 360ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-58px) scale(1.05);
+}
+
+.letter-collection .rs-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-sello {
+  animation: rs-sello-presion 820ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes rs-sello-presion {
+  0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  20% { opacity: 1; transform: translateY(1.6px) scale(0.92) rotate(-2deg); }
+  42% { opacity: 1; transform: translateY(0) scale(0.98) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-32px) rotate(12deg) scale(1.08); }
+}
+
+.letter-collection .rs-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-ramo-mover {
+  transform: translateY(-5px) rotate(-2.5deg) scale(1.03);
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-ramo-mover--der {
+  transform: translateY(-5px) rotate(2.5deg) scale(1.03);
+}
+
+.letter-collection .rs-flor-mover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 860ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-flor-mover {
+  transform: scale(1.08) rotate(6deg);
+}
+
+.letter-collection .rs-cinta {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 860ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-cinta {
+  transform: translateY(4px) scale(1.03);
+}
+
+.letter-collection .rs-petalo-libre {
+  opacity: 0;
+}
+
+.letter-collection .rs-petalo-libre--1 { --rs-dx: -18px; --rs-dy: -36px; --rs-rot: -95deg; --rs-delay: 1120ms; }
+.letter-collection .rs-petalo-libre--2 { --rs-dx: 20px; --rs-dy: -30px; --rs-rot: 110deg; --rs-delay: 1220ms; }
+.letter-collection .rs-petalo-libre--3 { --rs-dx: 8px; --rs-dy: -42px; --rs-rot: 70deg; --rs-delay: 1320ms; }
+
+.letter-collection .envelope-art--rosa[data-open='true'] .rs-petalo-libre {
+  animation: rs-petalo-flotar 1700ms cubic-bezier(0.2, 0.62, 0.3, 1) var(--rs-delay) both;
+}
+
+@keyframes rs-petalo-flotar {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  14% { opacity: 0.92; }
+  100% { opacity: 0; translate: var(--rs-dx) var(--rs-dy); rotate: var(--rs-rot); }
+}
+
+/* --------------------------------------------------------------------------
+   Lirio lila (carta 02): el sello se desprende, la solapa se abre en 3D,
+   las solapas laterales se despliegan, sale la hoja y caen pétalos.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .lr-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 50px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 560ms, opacity 200ms ease 980ms;
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(172deg);
+}
+
+.letter-collection .lr-lado {
+  transform-box: fill-box;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 840ms, opacity 460ms ease 840ms;
+}
+
+.letter-collection .lr-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .lr-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-lado--izq {
+  opacity: 0;
+  transform: translateX(-24px) rotate(-8deg);
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-lado--der {
+  opacity: 0;
+  transform: translateX(24px) rotate(8deg);
+}
+
+.letter-collection .lr-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.93);
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms, opacity 360ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-58px) scale(1.05);
+}
+
+.letter-collection .lr-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-sello {
+  animation: lr-sello-desprender 800ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes lr-sello-desprender {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  24% { opacity: 1; transform: translateY(-3px) rotate(-4deg) scale(1.03); }
+  100% { opacity: 0; transform: translateY(-36px) rotate(-17deg) scale(0.88); }
+}
+
+.letter-collection .lr-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms;
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-ramo-mover {
+  transform: translateY(-5px) rotate(-2deg) scale(1.03);
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-ramo-mover--der {
+  transform: translateY(-5px) rotate(2deg) scale(1.03);
+}
+
+.letter-collection .lr-flor-mover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 860ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
+}
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-flor-mover {
+  transform: scale(1.06) rotate(5deg);
+}
+
+.letter-collection .lr-petalo-libre {
+  opacity: 0;
+}
+
+.letter-collection .lr-petalo-libre--1 { --lr-dx: -14px; --lr-dy: 56px; --lr-rot: 95deg; --lr-delay: 1060ms; }
+.letter-collection .lr-petalo-libre--2 { --lr-dx: 12px; --lr-dy: 64px; --lr-rot: -70deg; --lr-delay: 1160ms; }
+.letter-collection .lr-petalo-libre--3 { --lr-dx: 16px; --lr-dy: 58px; --lr-rot: 110deg; --lr-delay: 1240ms; }
+.letter-collection .lr-petalo-libre--4 { --lr-dx: -18px; --lr-dy: 52px; --lr-rot: -85deg; --lr-delay: 1340ms; }
+
+.letter-collection .envelope-art--lirio[data-open='true'] .lr-petalo-libre {
+  animation: lr-petalo-caer 1700ms cubic-bezier(0.25, 0.6, 0.35, 1) var(--lr-delay) both;
+}
+
+@keyframes lr-petalo-caer {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  15% { opacity: 0.95; translate: calc(var(--lr-dx) * 0.12) 5px; rotate: calc(var(--lr-rot) * 0.1); }
+  100% { opacity: 0; translate: var(--lr-dx) var(--lr-dy); rotate: var(--lr-rot); }
+}
+
+/* --------------------------------------------------------------------------
+   Tulipan azul (carta 04): el sello se desprende, la solapa porcelana gira en
+   3D, las solapas laterales se abren, sale la hoja y dos petalos se alejan.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .tl-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 46px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1) 540ms, opacity 200ms ease 960ms;
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(172deg);
+}
+
+.letter-collection .tl-lado {
+  transform-box: fill-box;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 820ms, opacity 460ms ease 820ms;
+}
+
+.letter-collection .tl-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .tl-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-lado--izq {
+  opacity: 0;
+  transform: translateX(-22px) rotate(-7deg);
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-lado--der {
+  opacity: 0;
+  transform: translateX(22px) rotate(7deg);
+}
+
+.letter-collection .tl-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(28px) scale(0.94);
+  transition: transform 960ms cubic-bezier(0.22, 1, 0.36, 1) 980ms, opacity 360ms ease 980ms;
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-56px) scale(1.05);
+}
+
+.letter-collection .tl-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-sello {
+  animation: tl-sello-desprender 820ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes tl-sello-desprender {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  22% { opacity: 1; transform: translateY(1.6px) rotate(-3deg) scale(0.93); }
+  44% { opacity: 1; transform: translateY(-1px) rotate(1deg) scale(1); }
+  100% { opacity: 0; transform: translateY(-34px) rotate(14deg) scale(1.06); }
+}
+
+.letter-collection .tl-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms;
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-ramo-mover {
+  transform: translateY(-5px) rotate(-2.2deg) scale(1.03);
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-ramo-mover--der {
+  transform: translateY(-5px) rotate(2.2deg) scale(1.03);
+}
+
+.letter-collection .tl-cinta {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+}
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-cinta {
+  transform: translate(5px, 1px) rotate(2deg);
+}
+
+.letter-collection .tl-petalo-libre {
+  opacity: 0;
+}
+
+.letter-collection .tl-petalo-libre--1 { --tl-dx: -8px; --tl-dy: -22px; --tl-rot: -64deg; --tl-delay: 1040ms; }
+.letter-collection .tl-petalo-libre--2 { --tl-dx: 8px; --tl-dy: 22px; --tl-rot: 80deg; --tl-delay: 1140ms; }
+.letter-collection .tl-petalo-libre--3 { --tl-dx: -12px; --tl-dy: 26px; --tl-rot: -95deg; --tl-delay: 1230ms; }
+
+.letter-collection .envelope-art--tulipan[data-open='true'] .tl-petalo-libre {
+  animation: tl-petalo-flotar 1600ms cubic-bezier(0.2, 0.62, 0.3, 1) var(--tl-delay) both;
+}
+
+@keyframes tl-petalo-flotar {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; translate: var(--tl-dx) var(--tl-dy); rotate: var(--tl-rot); }
+}
+
+/* --------------------------------------------------------------------------
+   Iris morado (carta 05): apertura pausada y misteriosa; el sello se desprende
+   despacio, la solapa violeta gira, la hoja se eleva y las ramas se mecen.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .ir-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 52px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1) 560ms, opacity 220ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(172deg);
+}
+
+.letter-collection .ir-lado {
+  transform-box: fill-box;
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 840ms, opacity 460ms ease 840ms;
+}
+
+.letter-collection .ir-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .ir-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-lado--izq {
+  opacity: 0;
+  transform: translateX(-22px) rotate(-7deg);
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-lado--der {
+  opacity: 0;
+  transform: translateX(22px) rotate(7deg);
+}
+
+.letter-collection .ir-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.93);
+  transition: transform 1040ms cubic-bezier(0.22, 1, 0.36, 1) 1010ms, opacity 380ms ease 1010ms;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-62px) scale(1.06);
+}
+
+.letter-collection .ir-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-sello {
+  animation: ir-sello-desprender 900ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes ir-sello-desprender {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  18% { opacity: 1; transform: translateY(1.4px) rotate(-1.5deg) scale(0.94); }
+  38% { opacity: 1; transform: translateY(-2px) rotate(1deg) scale(1.02); }
+  100% { opacity: 0; transform: translateY(-30px) rotate(-12deg) scale(0.9); }
+}
+
+.letter-collection .ir-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-ramo-mover {
+  transform: translateY(-5px) rotate(-2deg) scale(1.02);
+}
+
+.letter-collection .ir-ramo-mover--izq {
+  transform-origin: 50% 85%;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-ramo-mover--izq {
+  transform: translateY(-3px) rotate(2.4deg) scale(1.02);
+}
+
+.letter-collection .ir-cinta {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 640ms, opacity 420ms ease 640ms;
+}
+
+.letter-collection .envelope-art--iris[data-open='true'] .ir-cinta {
+  opacity: 0;
+  transform: translateY(9px) rotate(2deg) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   Rosa roja carmesi (carta 02): presion del sello, solapa granate en 3D,
+   solapas laterales, hoja que asciende, ramas que se inclinan y petalos.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .rc-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 46px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 560ms, opacity 200ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(173deg);
+}
+
+.letter-collection .rc-lado {
+  transform-box: fill-box;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 840ms, opacity 460ms ease 840ms;
+}
+
+.letter-collection .rc-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .rc-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-lado--izq {
+  opacity: 0;
+  transform: translateX(-24px) rotate(-8deg);
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-lado--der {
+  opacity: 0;
+  transform: translateX(24px) rotate(8deg);
+}
+
+.letter-collection .rc-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.93);
+  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) 1010ms, opacity 360ms ease 1010ms;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-60px) scale(1.05);
+}
+
+.letter-collection .rc-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-sello {
+  animation: rc-sello-presion 860ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes rc-sello-presion {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  22% { opacity: 1; transform: translateY(2px) rotate(-2.5deg) scale(0.9); }
+  44% { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.99); }
+  100% { opacity: 0; transform: translateY(-30px) rotate(10deg) scale(1.1); }
+}
+
+.letter-collection .rc-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1060ms;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-ramo-mover {
+  transform: translateY(-5px) rotate(-2.4deg) scale(1.03);
+}
+
+.letter-collection .rc-ramo-mover--izq,
+.letter-collection .rc-ramo-mover--der {
+  transform-origin: 100% 100%;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-ramo-mover--izq {
+  transform: translateY(-4px) rotate(2.4deg) scale(1.03);
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-ramo-mover--der {
+  transform: translateY(-4px) rotate(-2.2deg) scale(1.03);
+}
+
+.letter-collection .rc-cinta {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 640ms, opacity 420ms ease 640ms;
+}
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-cinta {
+  opacity: 0;
+  transform: translateY(8px) rotate(1.5deg) scale(0.98);
+}
+
+.letter-collection .rc-petalo-libre {
+  opacity: 0;
+}
+
+.letter-collection .rc-petalo-libre--1 { --rc-dx: -12px; --rc-dy: 48px; --rc-rot: 88deg; --rc-delay: 1080ms; }
+.letter-collection .rc-petalo-libre--2 { --rc-dx: 10px; --rc-dy: 54px; --rc-rot: -72deg; --rc-delay: 1180ms; }
+.letter-collection .rc-petalo-libre--3 { --rc-dx: -8px; --rc-dy: 42px; --rc-rot: 64deg; --rc-delay: 1270ms; }
+
+.letter-collection .envelope-art--carmesi[data-open='true'] .rc-petalo-libre {
+  animation: rc-petalo-caer 1800ms cubic-bezier(0.25, 0.6, 0.35, 1) var(--rc-delay) both;
+}
+
+@keyframes rc-petalo-caer {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  16% { opacity: 0.9; translate: calc(var(--rc-dx) * 0.12) 5px; rotate: calc(var(--rc-rot) * 0.1); }
+  100% { opacity: 0; translate: var(--rc-dx) var(--rc-dy); rotate: var(--rc-rot); }
+}
+
+/* --------------------------------------------------------------------------
+   Girasol (carta 03): presion del sello mostaza, solapa mantequilla en 3D,
+   solapas laterales, hoja que sube, girasoles que giran y hojas que se alejan.
+   -------------------------------------------------------------------------- */
+
+.letter-collection .gs-solapa-grupo {
+  transform-box: view-box;
+  transform-origin: 140px 46px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 560ms, opacity 200ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-solapa-grupo {
+  opacity: 0;
+  transform: perspective(900px) rotateX(172deg);
+}
+
+.letter-collection .gs-lado {
+  transform-box: fill-box;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 840ms, opacity 460ms ease 840ms;
+}
+
+.letter-collection .gs-lado--izq { transform-origin: 0% 50%; }
+.letter-collection .gs-lado--der { transform-origin: 100% 50%; }
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-lado--izq {
+  opacity: 0;
+  transform: translateX(-22px) rotate(-7deg);
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-lado--der {
+  opacity: 0;
+  transform: translateX(22px) rotate(7deg);
+}
+
+.letter-collection .gs-hoja-grupo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.93);
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms, opacity 360ms ease 1000ms;
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-hoja-grupo {
+  opacity: 1;
+  transform: translateY(-58px) scale(1.05);
+}
+
+.letter-collection .gs-sello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-sello {
+  animation: gs-sello-presion 840ms cubic-bezier(0.3, 0.7, 0.3, 1) 60ms both;
+}
+
+@keyframes gs-sello-presion {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  20% { opacity: 1; transform: translateY(1.8px) rotate(2deg) scale(0.92); }
+  42% { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.99); }
+  100% { opacity: 0; transform: translateY(-32px) rotate(-12deg) scale(1.07); }
+}
+
+.letter-collection .gs-ramo-mover {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1060ms;
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-ramo-mover {
+  transform: translateY(-5px) rotate(-2deg) scale(1.03);
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-ramo-mover--der {
+  transform: translateY(-5px) rotate(2.2deg) scale(1.03);
+}
+
+.letter-collection .gs-cinta {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 640ms, opacity 420ms ease 640ms;
+}
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-cinta {
+  opacity: 0;
+  transform: translateY(8px) rotate(-1.5deg) scale(0.98);
+}
+
+.letter-collection .gs-hoja-libre {
+  opacity: 0;
+}
+
+.letter-collection .gs-hoja-libre--1 { --gs-dx: -10px; --gs-dy: 32px; --gs-rot: -76deg; --gs-delay: 1100ms; }
+.letter-collection .gs-hoja-libre--2 { --gs-dx: 8px; --gs-dy: -26px; --gs-rot: 70deg; --gs-delay: 1200ms; }
+
+.letter-collection .envelope-art--girasol[data-open='true'] .gs-hoja-libre {
+  animation: gs-hoja-flotar 1700ms cubic-bezier(0.22, 0.62, 0.3, 1) var(--gs-delay) both;
+}
+
+@keyframes gs-hoja-flotar {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  15% { opacity: 0.88; }
+  100% { opacity: 0; translate: var(--gs-dx) var(--gs-dy); rotate: var(--gs-rot); }
+}
+
+/* Los sellos de las cuatro cartas nuevas responden al cursor con una leve profundidad. */
+.letter-collection .tl-sello,
+.letter-collection .ir-sello,
+.letter-collection .rc-sello,
+.letter-collection .gs-sello {
+  transition: scale 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .letter-collection .envelope-frente:hover .tl-sello,
+  .letter-collection .envelope-frente:hover .ir-sello,
+  .letter-collection .envelope-frente:hover .rc-sello,
+  .letter-collection .envelope-frente:hover .gs-sello {
+    scale: 1.035;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Visor de carta: panel fijo centrado con scroll propio y cabecera sticky
+   -------------------------------------------------------------------------- */
+
+.letter-viewer.letter-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
   display: flex;
-  width: 100%;
-  min-height: 0;
-  aspect-ratio: auto;
-  flex-direction: column;
   align-items: center;
-  gap: 0;
-  padding: 0.55rem 0.6rem 0.75rem;
-  overflow: visible;
-  border: 0;
-  border-radius: 8px;
+  justify-content: center;
+  padding:
+    max(0.75rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+  overflow: hidden;
+  background: rgb(52 48 68 / 46%);
+  perspective: none;
+  isolation: isolate;
+}
+
+.letter-viewer.letter-viewer .letter-viewer-fondo-cerrar {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background: transparent;
-  color: #343044;
-  text-align: center;
   cursor: pointer;
-  transform: translateY(0);
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  -webkit-tap-highlight-color: transparent;
 }
 
-.letter-collection .letter-envelope:hover .envelope-frente {
-  transform: translateY(-5px);
+.letter-viewer.letter-viewer .hoja-carta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(94vw, 820px);
+  max-width: 820px;
+  max-height: 90dvh;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e7ddd2;
+  border-radius: 8px;
+  background-color: #fffdf8;
+  background-image: none;
+  box-shadow: 0 24px 70px rgb(24 22 32 / 28%), 0 3px 12px rgb(52 48 68 / 12%);
+  animation: none;
+  transform-origin: 50% 100%;
 }
 
-.letter-collection .envelope-frente:focus-visible {
+.letter-viewer.letter-viewer .hoja-carta::before {
+  content: none;
+  display: none;
+}
+
+.letter-viewer.letter-viewer .hoja-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.75rem clamp(0.9rem, 3vw, 1.4rem);
+  border-bottom: 1px solid #ece3d8;
+  background: #fffdf8;
+}
+
+.letter-viewer.letter-viewer .hoja-cabecera__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.letter-viewer.letter-viewer .hoja-contador {
+  padding: 0.2rem 0.62rem;
+  border: 1px solid #e8e2d8;
+  border-radius: 999px;
+  background: #f7f3ee;
+  color: #5a5466;
+  font-family: var(--font-funcional);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.letter-viewer.letter-viewer .hoja-fecha {
+  color: #8a8496;
+  font-family: var(--font-funcional);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.letter-viewer.letter-viewer .btn-cerrar-hoja {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #e2d8cc;
+  border-radius: 999px;
+  background: #f7f3ee;
+  color: #343044;
+  font-family: var(--font-funcional);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.letter-viewer.letter-viewer .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .btn-cerrar-hoja:focus-visible {
+  border-color: #c5a9c8;
+  background: #e9dff0;
+  color: #343044;
+}
+
+.letter-viewer.letter-viewer .btn-cerrar-hoja:focus-visible,
+.letter-viewer.letter-viewer .poem-image-error button:focus-visible,
+.poem-image-zoom.poem-image-zoom .poem-image-zoom-close:focus-visible {
   outline: 3px solid #c5a9c8;
   outline-offset: 3px;
 }
 
-.letter-collection .envelope-art {
-  display: block;
-  width: min(100%, 320px);
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 9px 12px rgb(52 48 68 / 11%));
+.letter-viewer.letter-viewer .hoja-carta__cuerpo {
+  padding: 1.1rem clamp(1rem, 4vw, 2.1rem) max(1.75rem, env(safe-area-inset-bottom));
 }
 
-.letter-collection .envelope-shadow {
-  fill: #343044;
-  opacity: 0.08;
-  transform: translateY(4px);
-}
-
-.letter-collection .envelope-body {
-  fill: #f1dedc;
-  stroke: #d8c9b5;
-  stroke-width: 1.2;
-}
-
-.letter-collection .envelope-side {
-  stroke: #d8c9b5;
-  stroke-width: 0.8;
-}
-
-.letter-collection .envelope-side--left {
-  fill: #f2dedb;
-}
-
-.letter-collection .envelope-side--right {
-  fill: #f7e9e5;
-}
-
-.letter-collection .envelope-pocket {
-  fill: #e9d2d0;
-  stroke: #d8c9b5;
-  stroke-width: 0.9;
-}
-
-.letter-collection .envelope-flap-group {
-  transform-box: view-box;
-  transform-origin: 50% 50px;
-  transform-style: preserve-3d;
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-  backface-visibility: hidden;
-}
-
-.letter-collection .envelope-flap {
-  fill: #e9c9c8;
-  stroke: #d8b6b5;
-  stroke-width: 1.1;
-  transform: none;
-  transition: none;
-}
-
-.letter-collection .envelope-flap-line {
-  fill: none;
-  stroke: #fffaf5;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0.88;
-}
-
-.letter-collection .envelope-paper-preview {
-  fill: #fffdf8;
-  stroke: #d8c9b5;
-  stroke-width: 0.8;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
-}
-
-.letter-collection .envelope-etiqueta {
-  position: static;
-  display: flex;
-  width: min(100%, 270px);
-  max-width: 100%;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.12rem;
-  margin-top: -0.15rem;
-  padding: 0.15rem 0.4rem 0;
-  transform: none;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  line-height: 1.1;
-}
-
-.letter-collection .envelope-titulo {
-  max-width: 100%;
-  overflow: hidden;
+.letter-viewer.letter-viewer .hoja-titulo {
+  margin: 0 0 0.35rem;
   color: #343044;
   font-family: var(--font-titulos);
-  font-size: clamp(1.05rem, 2.3vw, 1.38rem);
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  line-height: 1.15;
 }
 
-.letter-collection .envelope-subtitulo {
-  display: -webkit-box;
-  max-width: 30ch;
-  overflow: hidden;
+.letter-viewer.letter-viewer .hoja-subtitulo {
+  margin: 0 0 0.85rem;
   color: #5a5466;
   font-family: var(--font-manuscrito);
-  font-size: clamp(1.08rem, 2vw, 1.34rem);
-  line-height: 1.1;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+  line-height: 1.25;
 }
 
-.letter-collection .envelope-fecha {
-  margin-top: 0.2rem;
-  color: #8a8496;
-  font-family: var(--font-funcional);
-  font-size: 0.72rem;
+.letter-viewer.letter-viewer .hoja-contenido {
+  gap: 0.35rem;
 }
 
-.letter-collection .envelope-pista {
-  right: 1.1rem;
-  bottom: 1.1rem;
-  color: #5a5466;
-  font-family: var(--font-funcional);
-  font-size: 0.72rem;
-  opacity: 0;
-  transition: opacity 220ms ease;
+.letter-viewer.letter-viewer .hoja-parrafo {
+  color: #393443;
+  font-family: var(--font-titulos);
+  font-size: clamp(1.18rem, 2.4vw, 1.5rem);
+  line-height: 1.48;
+  white-space: pre-wrap;
 }
 
-.letter-collection .letter-envelope:hover .envelope-pista,
-.letter-collection .envelope-frente:focus-visible .envelope-pista {
-  opacity: 0.82;
+.letter-viewer.letter-viewer .hoja-parrafo:empty {
+  min-height: 0.65em;
 }
 
-.letter-collection .envelope-demo,
-.letter-demo-mark {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  margin-top: 0.35rem;
-  padding: 0.18rem 0.65rem;
-  border: 1px solid #d8c9b5;
-  border-radius: 999px;
-  background: #f7f3ee;
-  color: #5a5466;
-  font-family: var(--font-funcional);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-}
-
-/* Clásico floral: se rompe el sello, abre la solapa y luego sube el papel. */
-.letter-collection .envelope-art--classic .envelope-botanical path {
-  fill: none;
-  stroke: #83927e;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.letter-collection .envelope-art--classic .envelope-botanical ellipse {
-  fill: #a6b19c;
-}
-
-.letter-collection .envelope-art--classic .petal-flower ellipse {
-  fill: #c5a9c8;
-}
-
-.letter-collection .envelope-art--classic .petal-flower circle {
-  fill: #f7f3ee;
-}
-
-.letter-collection .envelope-art--classic .petal-flower--white ellipse {
-  fill: #fffdf8;
-}
-
-.letter-collection .envelope-art--classic .petal-flower--white circle {
-  fill: #c5a9c8;
-}
-
-.letter-collection .envelope-seal {
-  fill: #c5a9c8;
-  stroke: #a888aa;
-  stroke-width: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease;
-}
-
-.letter-collection .envelope-seal path {
-  fill: #f7f3ee;
-}
-
-.letter-collection .envelope-seal .seal-crack {
-  fill: none;
-  stroke: #8b6f91;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .envelope-seal {
-  opacity: 0;
-  transform: scale(0.35) rotate(-18deg);
-}
-
-.letter-collection .envelope-art--classic .seal-crack {
-  fill: none;
-  stroke: #8b6f91;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: opacity 150ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--classic .seal-crack--left {
-  transform-origin: 127px 84px;
-}
-
-.letter-collection .envelope-art--classic .seal-crack--right {
-  transform-origin: 153px 84px;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-crack {
-  opacity: 0.9;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-crack--left {
-  transform: translate(-5px, 3px) rotate(-10deg);
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-crack--right {
-  transform: translate(5px, 3px) rotate(10deg);
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .envelope-flap-group {
-  transform: rotateX(170deg);
-  transition-delay: 720ms;
-}
-
-.letter-collection .seal-petal {
-  fill: #c5a9c8;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
-}
-
-.letter-collection .seal-petal--one { transform: translate(0, -5px) rotate(-20deg); }
-.letter-collection .seal-petal--two { transform: translate(0, -6px) rotate(10deg); }
-.letter-collection .seal-petal--three { transform: translate(0, -3px) rotate(-8deg); }
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-petal {
-  opacity: 0.76;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--one {
-  transform: translate(-5px, 20px) rotate(-65deg);
-  transition-delay: 450ms;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--two {
-  transform: translate(8px, 24px) rotate(62deg);
-  transition-delay: 620ms;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .seal-petal--three {
-  transform: translate(2px, 29px) rotate(-48deg);
-  transition-delay: 780ms;
-}
-
-/* Cinta de lino: el lazo cae antes de la solapa. */
-.letter-collection .envelope-art--linen .linen-ribbon {
-  fill: #d8c9b5;
-  opacity: 0.94;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1), opacity 760ms ease;
-}
-
-.letter-collection .envelope-art--linen .envelope-body {
-  fill: #f7f3ee;
-  stroke: #d8c9b5;
-}
-
-.letter-collection .envelope-art--linen .envelope-side--left {
-  fill: #f1ebe3;
-}
-
-.letter-collection .envelope-art--linen .envelope-side--right {
-  fill: #fffdf8;
-}
-
-.letter-collection .envelope-art--linen .envelope-pocket,
-.letter-collection .envelope-art--linen .envelope-flap {
-  fill: #eee7dc;
-  stroke: #d8c9b5;
-}
-
-.letter-collection .envelope-art--linen .linen-ribbon--vertical {
-  fill: #d0bea6;
-}
-
-.letter-collection .envelope-art--linen .linen-weave {
-  fill: none;
-  stroke: #d8c9b5;
-  stroke-width: 0.65;
-  stroke-dasharray: 1 4;
-  opacity: 0.3;
-}
-
-.letter-collection .envelope-art--linen .linen-bow path,
-.letter-collection .envelope-art--linen .bow-knot {
-  fill: #c6b295;
-  stroke: #ad997b;
-  stroke-width: 1;
-}
-
-.letter-collection .envelope-art--linen .bow-tail,
-.letter-collection .envelope-art--linen .bow-loop,
-.letter-collection .envelope-art--linen .bow-knot {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms ease;
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .bow-loop {
-  opacity: 0;
-  transform: scale(0.5);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .bow-knot {
-  opacity: 0;
-  transform: scale(0.45);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .bow-tail--left {
-  transform: translate(-23px, 20px) rotate(-18deg);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .bow-tail--right {
-  transform: translate(23px, 20px) rotate(18deg);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .linen-ribbon--vertical {
-  opacity: 0.38;
-  transform: translateY(18px) rotate(8deg);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .linen-ribbon--horizontal {
-  opacity: 0.28;
-  transform: translateY(17px) scaleX(0.68);
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .envelope-flap-group {
-  transform: rotateX(170deg);
-  transition-delay: 900ms;
-}
-
-/* Bolsillo: sin solapa, la hoja se desliza desde el bolsillo. */
-.letter-collection .envelope-art--pocket .envelope-body {
-  fill: #e9dff0;
-  stroke: #c5a9c8;
-}
-
-.letter-collection .envelope-art--pocket .pocket-border {
-  fill: none;
-  stroke: #bda5c3;
-  stroke-width: 1;
-}
-
-.letter-collection .envelope-art--pocket .pocket-front {
-  fill: #e1d2e8;
-  stroke: #c5a9c8;
-  stroke-width: 1;
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--pocket .pocket-top-stitch {
-  fill: none;
-  stroke: #c5a9c8;
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
-}
-
-.letter-collection .envelope-art--pocket .pocket-thread {
-  fill: none;
-  stroke: #c5a9c8;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 80;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease;
-}
-
-.letter-collection .envelope-art--pocket .pocket-thread-button {
-  fill: #c5a9c8;
-  stroke: #a88daf;
-  stroke-width: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
-}
-
-.letter-collection .envelope-art--pocket .pocket-paper {
-  fill: #fffdf8;
-  stroke: #d8c9b5;
-  stroke-width: 1;
-  transform: translateY(29px);
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--pocket .pocket-paper-lines {
-  fill: none;
-  stroke: #d8c9b5;
-  stroke-width: 1;
-  transform: translateY(29px);
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--pocket .pocket-seal {
-  fill: #c5a9c8;
-}
-
-.letter-collection .envelope-art--pocket .pocket-seal-center {
-  fill: #f7f3ee;
-}
-
-.letter-collection .envelope-art--pocket .pocket-corner {
-  fill: none;
-  stroke: #a88daf;
-  stroke-width: 1.4;
-}
-
-.letter-collection .envelope-art--pocket[data-open='true'] .pocket-paper,
-.letter-collection .envelope-art--pocket[data-open='true'] .pocket-paper-lines {
-  transform: translateY(-33px);
-  transition-delay: 850ms;
-}
-
-.letter-collection .envelope-art--pocket[data-open='true'] .pocket-front {
-  transform: rotateX(24deg) translateY(10px);
-}
-
-.letter-collection .envelope-art--pocket[data-open='true'] .pocket-thread {
-  stroke-dashoffset: 80;
-  opacity: 0.3;
-}
-
-.letter-collection .envelope-art--pocket[data-open='true'] .pocket-thread-button {
-  opacity: 0;
-  transform: translate(8px, 9px) rotate(25deg);
-}
-
-/* Kraft suave con rama de lavanda y etiqueta que se levanta. */
-.letter-collection .envelope-art--lavender .envelope-body {
-  fill: #e5d7c2;
-  stroke: #c7b397;
-}
-
-.letter-collection .envelope-art--lavender .envelope-side--left {
-  fill: #e2d2bb;
-}
-
-.letter-collection .envelope-art--lavender .envelope-side--right {
-  fill: #eadfce;
-}
-
-.letter-collection .envelope-art--lavender .envelope-pocket,
-.letter-collection .envelope-art--lavender .envelope-flap {
-  fill: #d8c9b5;
-  stroke: #c7b397;
-}
-
-.letter-collection .lavender-stem,
-.letter-collection .lavender-leaf {
-  fill: none;
-  stroke: #83927e;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.letter-collection .lavender-sprig-motion {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--lavender[data-open='true'] .lavender-sprig-motion {
-  transform: rotate(-5deg);
-}
-
-.letter-collection .lavender-buds ellipse {
-  fill: #a88daf;
-  stroke: #8e7596;
-  stroke-width: 0.7;
-}
-
-.letter-collection .lavender-tag {
-  transform-box: fill-box;
-  transform-origin: left center;
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms ease;
-}
-
-.letter-collection .lavender-tag path:first-child {
-  fill: #f7f3ee;
-  stroke: #c7b397;
-  stroke-width: 1;
-}
-
-.letter-collection .lavender-tag circle {
-  fill: #c5a9c8;
-}
-
-.letter-collection .lavender-tag .tag-string {
-  fill: none;
-  stroke: #98836d;
-  stroke-width: 1;
-}
-
-.letter-collection .lavender-tag-title {
-  fill: #5a5466;
-  font-family: var(--font-manuscrito);
-  font-size: 8px;
-  pointer-events: none;
-}
-
-.letter-collection .envelope-art--lavender[data-open='true'] .lavender-tag {
-  opacity: 0.35;
-  transform: translateY(-25px) rotate(-14deg);
-}
-
-.letter-collection .envelope-art--lavender[data-open='true'] .envelope-flap-group {
-  transform: rotateX(170deg);
-  transition-delay: 900ms;
-}
-
-/* Acuarela: manchas suaves y pétalos que se despliegan antes de la solapa. */
-.letter-collection .envelope-art--watercolor .envelope-body {
-  fill: #f0dfe0;
-  stroke: #d7c4d9;
-}
-
-.letter-collection .envelope-art--watercolor .envelope-side--left {
-  fill: #f2dfe0;
-}
-
-.letter-collection .envelope-art--watercolor .envelope-side--right {
-  fill: #e9dff0;
-}
-
-.letter-collection .envelope-art--watercolor .envelope-pocket,
-.letter-collection .envelope-art--watercolor .envelope-flap {
-  fill: #e8d5df;
-  stroke: #cbb9d2;
-}
-
-.letter-collection .watercolor-edge {
-  opacity: 0.42;
-  mix-blend-mode: multiply;
-}
-
-.letter-collection .watercolor-petal {
-  fill: #fffdf8;
-  stroke: #dfd0e1;
-  stroke-width: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--top { transition-delay: 120ms; }
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--right { transition-delay: 330ms; }
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--bottom { transition-delay: 540ms; }
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--left { transition-delay: 750ms; }
-
-.letter-collection .watercolor-petal--top {
-  transform: translateY(8px) scale(0.7);
-}
-
-.letter-collection .watercolor-petal--right {
-  transform: translateX(-8px) scale(0.7);
-}
-
-.letter-collection .watercolor-petal--bottom {
-  transform: translateY(-8px) scale(0.7);
-}
-
-.letter-collection .watercolor-petal--left {
-  transform: translateX(8px) scale(0.7);
-}
-
-.letter-collection .watercolor-flower-center {
-  fill: #c5a9c8;
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--top {
-  transform: translateY(-2px) scale(1);
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--right {
-  transform: translateX(2px) scale(1);
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--bottom {
-  transform: translateY(2px) scale(1);
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-petal--left {
-  transform: translateX(-2px) scale(1);
-}
-
-.letter-collection .watercolor-seal circle:first-child {
-  fill: #8e7896;
-  stroke: #715d7b;
-  stroke-width: 1;
-}
-
-.letter-collection .watercolor-seal circle:last-child {
-  fill: #eadff0;
-}
-
-.letter-collection .watercolor-seal {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 900ms ease, transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .envelope-flap-group {
-  transform: rotateX(170deg);
-  transition-delay: 1050ms;
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .watercolor-seal {
-  opacity: 0;
-  transform: scale(0.45);
-  transition-delay: 850ms;
-}
-
-.letter-collection .letter-envelope.abierta .envelope-paper-preview {
-  opacity: 1;
-  transform: translateY(-42px);
-  transition-delay: 1.45s;
-  transition-duration: 850ms;
-}
-
-@keyframes sobre-respirar {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-3px) rotate(0.25deg); }
-}
-
-/* Imagen de poema: carga estática, error recuperable y zoom de un nivel. */
-.letter-viewer .hoja-carta {
-  display: flex;
-  width: min(92vw, 760px);
-  max-height: 90vh;
-  flex-direction: column;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.letter-viewer .letter-viewer-contenedor {
-  width: min(94vw, 780px);
-  max-height: 94vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.letter-viewer .poem-image-frame {
+/* Imagen del poema: entera, ancho 100%, alto natural, sin recortes. */
+.letter-viewer.letter-viewer .poem-image-frame {
   position: relative;
-  display: grid;
-  width: min(92vw, 760px);
-  max-height: 82vh;
-  min-height: 140px;
-  margin: 0 auto 1.25rem;
-  padding: 0.65rem;
-  overflow: auto;
-  place-items: start center;
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  overflow: visible;
   border: 1px solid #e8e2d8;
-  border-radius: 4px;
+  border-radius: 5px;
   background: #f7f3ee;
 }
 
-.letter-viewer .poem-image-skeleton {
+.letter-viewer.letter-viewer .poem-image-skeleton {
+  display: block;
   width: 100%;
-  min-height: 260px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, #f7f3ee, #e9dff0 52%, #f7f3ee);
+  height: auto;
+  min-height: clamp(240px, 52vh, 420px);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f7f3ee 0%, #e9dff0 48%, #c5a9c8 78%, #f7f3ee 100%);
+  background-size: 220% 220%;
+  animation: poema-brillo 2.2s ease-in-out infinite;
 }
 
-.letter-viewer .poem-image {
+@keyframes poema-brillo {
+  0%, 100% { background-position: 0% 50%; opacity: 0.85; }
+  50% { background-position: 100% 50%; opacity: 1; }
+}
+
+.letter-viewer.letter-viewer .poem-image {
   display: block;
+  width: 100%;
   max-width: 100%;
-  max-height: none;
-  width: auto;
   height: auto;
+  max-height: none;
   object-fit: contain;
+  border-radius: 4px;
   opacity: 0;
+  cursor: zoom-in;
+  touch-action: manipulation;
   transition: opacity 250ms ease;
 }
 
-.letter-viewer .poem-image.visible {
+.letter-viewer.letter-viewer .poem-image.visible {
   opacity: 1;
 }
 
-.letter-viewer .poem-image-expand {
-  position: sticky;
-  bottom: 0.4rem;
-  justify-self: end;
-  min-height: 38px;
-  margin: -2.5rem 0.35rem 0.35rem auto;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #d8c9b5;
-  border-radius: 999px;
-  background: rgb(247 243 238 / 94%);
-  color: #343044;
-  font-family: var(--font-funcional);
-  cursor: zoom-in;
-}
-
-.letter-viewer .poem-image-error,
-.letter-viewer .letter-content-empty {
+.letter-viewer.letter-viewer .poem-image-error,
+.letter-viewer.letter-viewer .letter-content-empty {
   width: min(100%, 500px);
   margin: 1rem auto;
   padding: 1rem;
@@ -962,244 +1204,661 @@
   text-align: center;
 }
 
-.letter-viewer .poem-image-error button {
+.letter-viewer.letter-viewer .poem-image-error button {
   min-height: 40px;
   margin-top: 0.45rem;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border: 1px solid #c5a9c8;
   border-radius: 999px;
   background: #e9dff0;
   color: #343044;
+  font-family: var(--font-funcional);
   cursor: pointer;
 }
 
-.letter-viewer .poem-image-zoom {
-  position: fixed;
-  z-index: 50;
+.letter-viewer.letter-viewer .hoja-referencia-musical {
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hoja interior temática: lirio lila y rosa coral vintage.
+   La cabecera, el papel y el marco del poema acompañan al sobre abierto;
+   una rama botánica asoma por las esquinas inferiores.
+   -------------------------------------------------------------------------- */
+
+.letter-viewer.letter-viewer .hoja-carta__cuerpo {
+  position: relative;
+}
+
+.letter-viewer.letter-viewer .hoja-carta__cuerpo > *:not(.hoja-carta__decor) {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-carta__cuerpo,
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-carta__cuerpo,
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-carta__cuerpo,
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-carta__cuerpo,
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-carta__cuerpo,
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-carta__cuerpo {
+  padding-bottom: 5.6rem;
+}
+
+.letter-viewer.letter-viewer .hoja-carta__decor {
+  position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(52 48 68 / 88%);
+  z-index: 0;
+  overflow: hidden;
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+}
+
+.letter-viewer.letter-viewer .hoja-decor {
+  position: absolute;
+  bottom: -4px;
+  width: clamp(112px, 20vw, 150px);
+  height: auto;
+  opacity: 0.94;
+}
+
+.letter-viewer.letter-viewer .hoja-decor--izq { left: -2px; }
+.letter-viewer.letter-viewer .hoja-decor--der { right: -2px; transform: scaleX(-1); }
+
+.letter-viewer.letter-viewer .hoja-decor--centro {
+  left: 50%;
+  right: auto;
+  bottom: -6px;
+  width: clamp(140px, 28vw, 200px);
+  transform: translateX(-50%);
+  opacity: 0.96;
+}
+
+/* Lirio lila */
+.letter-viewer.letter-viewer .hoja-carta--lirio {
+  border-color: #dccfea;
+  background-color: #fffdfb;
+  box-shadow:
+    0 24px 70px rgb(40 30 56 / 28%),
+    0 3px 12px rgb(52 42 70 / 12%),
+    inset 0 0 0 1px #fffdfb,
+    inset 0 0 0 5px #faf8f5,
+    inset 0 0 0 6px #e0d4ec;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-cabecera {
+  border-bottom-color: #e7dcef;
+  background: #faf8f5;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-titulo { color: #4d3f61; }
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-subtitulo { color: #6f6085; }
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-parrafo { color: #4a4354; }
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .hoja-contador {
+  border-color: #dccfea;
+  background: #f2ecf8;
+  color: #6a5981;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .btn-cerrar-hoja {
+  border-color: #dccfea;
+  background: #faf8f5;
+  color: #4d3f61;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--lirio .btn-cerrar-hoja:focus-visible {
+  border-color: #bca4d2;
+  background: #dccfea;
+  color: #3f3352;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .poem-image-frame {
+  border-color: #e3d8ee;
+  background: #faf8f5;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--lirio .poem-image-skeleton {
+  background: #efe8f6;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+/* Rosa coral vintage */
+.letter-viewer.letter-viewer .hoja-carta--rosa {
+  border-color: #e3b4b7;
+  background-color: #f8f3ea;
+  box-shadow:
+    0 24px 70px rgb(58 30 34 / 26%),
+    0 3px 12px rgb(72 40 42 / 12%),
+    inset 0 0 0 1px #f8f3ea,
+    inset 0 0 0 5px #fbf5ec,
+    inset 0 0 0 6px #e7b9bb;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-cabecera {
+  border-bottom-color: #ecd3c9;
+  background: #f4eadf;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-titulo { color: #5b343b; }
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-subtitulo { color: #8a5560; }
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-parrafo { color: #4f3a3d; }
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .hoja-contador {
+  border-color: #e6c2c0;
+  background: #fbf1ea;
+  color: #8a4a55;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .btn-cerrar-hoja {
+  border-color: #e3b4b7;
+  background: #fbf4ec;
+  color: #5b343b;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--rosa .btn-cerrar-hoja:focus-visible {
+  border-color: #e96b79;
+  background: #f19aa1;
+  color: #4a2730;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .poem-image-frame {
+  border-color: #e9cbc4;
+  background: #fbf5ed;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--rosa .poem-image-skeleton {
+  background: #f3e2de;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+/* Tulipan azul: papel blanco calido, azul porcelana y detalles en azul oscuro. */
+.letter-viewer.letter-viewer .hoja-carta--tulipan {
+  border-color: #a9bfd4;
+  background-color: #fffdf9;
+  box-shadow:
+    0 24px 70px rgb(28 44 66 / 27%),
+    0 3px 12px rgb(36 54 78 / 12%),
+    inset 0 0 0 1px #fffdf9,
+    inset 0 0 0 5px #fbf7f0,
+    inset 0 0 0 6px #a9bfd4;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-cabecera {
+  border-bottom-color: #dbe5ee;
+  background: #f7f3ea;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-titulo { color: #2f4a6b; }
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-subtitulo { color: #587694; }
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-parrafo { color: #3f4a56; }
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-contador {
+  border-color: #c4d5e4;
+  background: #eef4fa;
+  color: #486788;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .btn-cerrar-hoja {
+  border-color: #a9bfd4;
+  background: #fbf7ef;
+  color: #2f4a6b;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--tulipan .btn-cerrar-hoja:focus-visible {
+  border-color: #486788;
+  background: #486788;
+  color: #fdfbf6;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .poem-image-frame {
+  border-color: #cfdded;
+  background: #fbf8f2;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--tulipan .poem-image-skeleton {
+  background: #e8f0f7;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+/* Iris morado: blanco antiguo, violeta profundo y linea editorial lateral. */
+.letter-viewer.letter-viewer .hoja-carta--iris {
+  border-color: #b9a3d0;
+  background-color: #fbf7f0;
+  box-shadow:
+    0 24px 70px rgb(24 13 38 / 31%),
+    0 3px 12px rgb(32 18 48 / 14%),
+    inset 0 0 0 1px #fbf7f0,
+    inset 0 0 0 5px #f4eee4,
+    inset 0 0 0 6px #7a4c9c;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-cabecera {
+  border-bottom-color: #d8cbe4;
+  background: #f3ece5;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-titulo { color: #2f1b46; }
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-subtitulo { color: #5a3a7a; }
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-parrafo { color: #352d40; }
+
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-contador {
+  border-color: #cdbcdd;
+  background: #ede5f4;
+  color: #4b2870;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .btn-cerrar-hoja {
+  border-color: #b9a3d0;
+  background: #f7f2ec;
+  color: #3b235a;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--iris .btn-cerrar-hoja:focus-visible {
+  border-color: #5a2e7a;
+  background: #5a2e7a;
+  color: #fbf7f0;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .poem-image-frame {
+  border-color: #d3c4e0;
+  background: #faf6f0;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .poem-image-skeleton {
+  background: #ece3f3;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-carta__cuerpo::before {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  left: clamp(0.85rem, 2.6vw, 1.35rem);
+  z-index: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgb(107 58 140 / 55%) 12%, rgb(107 58 140 / 55%) 88%, transparent);
+  pointer-events: none;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--iris .hoja-carta__cuerpo::after {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  left: calc(clamp(0.85rem, 2.6vw, 1.35rem) - 2.5px);
+  z-index: 0;
+  width: 6px;
+  height: 6px;
+  background: #6b3a8c;
+  opacity: 0.75;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Rosa roja carmesi: marfil calido, granate y acentos carmesi. */
+.letter-viewer.letter-viewer .hoja-carta--carmesi {
+  border-color: #b88a8e;
+  background-color: #fbf5ea;
+  box-shadow:
+    0 24px 70px rgb(45 14 20 / 31%),
+    0 3px 12px rgb(62 22 28 / 14%),
+    inset 0 0 0 1px #fbf5ea,
+    inset 0 0 0 5px #f9f2e6,
+    inset 0 0 0 6px #7a1323;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-cabecera {
+  border-bottom-color: #e4d0bf;
+  background: #f6ede0;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-titulo { color: #5a1420; }
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-subtitulo { color: #8a2434; }
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-parrafo { color: #46332f; }
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-contador {
+  border-color: #dfc1bb;
+  background: #f8ece2;
+  color: #7a1323;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .btn-cerrar-hoja {
+  border-color: #b88a8e;
+  background: #fbf4ea;
+  color: #5a1420;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--carmesi .btn-cerrar-hoja:focus-visible {
+  border-color: #8e0f24;
+  background: #8e0f24;
+  color: #fbf5ea;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .poem-image-frame {
+  border-color: #dcc3b8;
+  background: #fdf8ef;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--carmesi .poem-image-skeleton {
+  background: #f1e3da;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+/* Girasol: blanco crema, mostaza oscuro y dorado miel. */
+.letter-viewer.letter-viewer .hoja-carta--girasol {
+  border-color: #d8bd7a;
+  background-color: #fdf8ea;
+  box-shadow:
+    0 24px 70px rgb(50 36 14 / 27%),
+    0 3px 12px rgb(60 42 16 / 13%),
+    inset 0 0 0 1px #fdf8ea,
+    inset 0 0 0 5px #fbf4e0,
+    inset 0 0 0 6px #c99a3f;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-cabecera {
+  border-bottom-color: #ead9b5;
+  background: #f9f1df;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-titulo { color: #7c5918; }
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-subtitulo { color: #9a7630; }
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-parrafo { color: #463a28; }
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .hoja-contador {
+  border-color: #e2cc98;
+  background: #fbf3de;
+  color: #7c5918;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .btn-cerrar-hoja {
+  border-color: #d8bd7a;
+  background: #fcf6e8;
+  color: #6b4b14;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .btn-cerrar-hoja:hover,
+.letter-viewer.letter-viewer .hoja-carta--girasol .btn-cerrar-hoja:focus-visible {
+  border-color: #b8892e;
+  background: #f0d58c;
+  color: #4e370e;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .poem-image-frame {
+  border-color: #e4d0a2;
+  background: #fcf7ea;
+}
+
+.letter-viewer.letter-viewer .hoja-carta--girasol .poem-image-skeleton {
+  background: #f3e7c8;
+  animation: hoja-latido 1.8s ease-in-out infinite;
+}
+
+@keyframes hoja-latido {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .letter-viewer.letter-viewer .hoja-carta--lirio .hoja-carta__cuerpo,
+  .letter-viewer.letter-viewer .hoja-carta--rosa .hoja-carta__cuerpo,
+  .letter-viewer.letter-viewer .hoja-carta--tulipan .hoja-carta__cuerpo,
+  .letter-viewer.letter-viewer .hoja-carta--iris .hoja-carta__cuerpo,
+  .letter-viewer.letter-viewer .hoja-carta--carmesi .hoja-carta__cuerpo,
+  .letter-viewer.letter-viewer .hoja-carta--girasol .hoja-carta__cuerpo {
+    padding-bottom: 4.4rem;
+  }
+
+  .letter-viewer.letter-viewer .hoja-decor {
+    width: 104px;
+  }
+
+  .letter-viewer.letter-viewer .hoja-decor--centro {
+    width: 132px;
+  }
+}
+
+/* Zoom a pantalla completa (se monta en <body> mediante portal). */
+.poem-image-zoom.poem-image-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(3.5rem, calc(env(safe-area-inset-top) + 3.25rem))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+  background: rgb(24 22 32 / 92%);
   cursor: zoom-out;
 }
 
-.letter-viewer .poem-image-zoom-img {
-  max-width: 96vw;
-  max-height: 94vh;
+.poem-image-zoom.poem-image-zoom .poem-image-zoom-img {
+  display: block;
   width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
+  cursor: zoom-out;
 }
 
-.letter-viewer .poem-image-zoom-close {
+.poem-image-zoom.poem-image-zoom .poem-image-zoom-close {
   position: absolute;
-  top: max(0.8rem, env(safe-area-inset-top));
-  right: max(0.8rem, env(safe-area-inset-right));
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
   z-index: 1;
+  display: grid;
   width: 44px;
   height: 44px;
+  padding: 0;
+  place-items: center;
   border: 1px solid #d8c9b5;
   border-radius: 50%;
   background: #f7f3ee;
   color: #343044;
   font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-.letter-viewer .btn-cerrar-hoja:focus-visible,
-.letter-viewer .poem-image-expand:focus-visible,
-.letter-viewer .poem-image-error button:focus-visible,
-.letter-viewer .poem-image-zoom-close:focus-visible {
-  outline: 3px solid #c5a9c8;
-  outline-offset: 3px;
-}
+/* --------------------------------------------------------------------------
+   Responsive y movimiento reducido
+   -------------------------------------------------------------------------- */
 
-@media (max-width: 900px) {
-  .letter-collection .collection-lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .letter-collection .collection-lista {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding-inline: 0.35rem;
-  }
-
-  .letter-collection .envelope-art {
-    width: min(100%, 330px);
-  }
-
-  .letter-viewer .letter-viewer-contenedor {
-    width: 96vw;
-    max-height: 96vh;
-  }
-
-  .letter-viewer .hoja-carta {
-    width: 94vw;
-    max-height: 94vh;
-    padding: 3rem 1.2rem 2rem;
-  }
-
-  .letter-viewer .poem-image-frame {
-    width: 92vw;
-    max-height: 82vh;
-    padding: 0.35rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .letter-collection .envelope-frente,
-  .letter-collection .envelope-flap-group,
-  .letter-collection .envelope-seal,
-  .letter-collection .bow-loop,
-  .letter-collection .bow-tail,
-  .letter-collection .linen-ribbon,
-  .letter-collection .pocket-paper,
-  .letter-collection .pocket-paper-lines,
-  .letter-collection .lavender-tag,
-  .letter-collection .watercolor-petal,
-  .letter-viewer .poem-image,
-  .letter-viewer .poem-image-expand {
-    transition-duration: 1ms !important;
-  }
-
-  .letter-collection .letter-single-envelope.en-reposo .letter-envelope {
-    animation: none !important;
-  }
-}
-
-.letter-collection .envelope-art--classic .seal-petal {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.letter-collection .envelope-art--classic .envelope-seal {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition-duration: 620ms;
-}
-
-.letter-collection .letter-envelope.abierta .envelope-paper-preview {
-  opacity: 1;
-  transform: translateY(-42px);
-  transition-delay: 1.45s;
-  transition-duration: 850ms;
-}
-
-.letter-collection .envelope-art--classic[data-open='true'] .envelope-flap-group {
-  transition-delay: 720ms;
-}
-
-.letter-collection .envelope-art--linen[data-open='true'] .envelope-flap-group {
-  transition-delay: 900ms;
-}
-
-.letter-collection .envelope-art--lavender[data-open='true'] .envelope-flap-group {
-  transition-delay: 900ms;
-}
-
-.letter-collection .envelope-art--watercolor[data-open='true'] .envelope-flap-group {
-  transition-delay: 1.05s;
-}
-
-.letter-collection .letter-single-envelope {
-  width: min(88vw, 560px);
-}
-
-.letter-collection .letter-single-stage .letter-envelope {
-  width: min(88vw, 560px);
-}
-
-.letter-collection .envelope-frente:disabled {
-  opacity: 1;
-}
-
-.letter-collection .letter-loading-stage {
-  grid-template-rows: auto auto;
-  gap: 1rem;
-}
-
-.letter-collection .letter-skeleton-label {
-  margin-top: 0;
-}
-
-.letter-collection .letter-finish {
-  border: 1px solid #e8e2d8;
-  border-radius: 8px;
-  background: #fffdf9;
-  box-shadow: 0 12px 30px rgb(52 48 68 / 12%);
-}
-
-.letter-collection .letter-finish button:hover,
-.letter-collection .letter-finish button:focus-visible {
-  border-color: #b89ac0;
-  background: #e9dff0;
-}
-
-.letter-collection .letter-finish button:focus-visible {
-  outline: 3px solid #c5a9c8;
-  outline-offset: 3px;
-}
-
-.letter-collection .letter-counter {
-  padding: 0.28rem 0.68rem;
-  border: 1px solid #e8e2d8;
-  border-radius: 999px;
-  background: rgb(255 253 249 / 86%);
-}
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .letter-collection .letter-single-stage {
-    min-height: min(68svh, 560px);
-    padding-top: 2.5rem;
+    min-height: min(66svh, 580px);
+    padding: 2.75rem clamp(2.5rem, 10vw, 3.25rem) 1.25rem;
   }
 
-  .letter-collection .letter-single-envelope,
-  .letter-collection .letter-single-stage .letter-envelope {
-    width: min(92vw, 480px);
+  .letter-collection .letter-nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
   }
 
-  .letter-collection .letter-single-envelope .envelope-art {
-    width: 100%;
+  .letter-viewer.letter-viewer .hoja-carta {
+    width: min(94vw, 820px);
+    max-height: 90dvh;
+  }
+
+  .letter-viewer.letter-viewer .hoja-cabecera {
+    padding: 0.65rem 0.9rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-art * {
+  .letter-collection .letter-single-envelope.en-reposo .letter-envelope,
+  .letter-collection .letter-envelope .envelope-pista,
+  .letter-collection .letter-nav,
+  .letter-collection .letter-finish button {
+    animation: none !important;
     transition-property: opacity !important;
     transition-duration: 1ms !important;
-    transition-delay: 0ms !important;
   }
 
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-flap-group,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .lavender-sprig-motion,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .lavender-tag,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .watercolor-petal,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .watercolor-seal,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .linen-ribbon,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-loop,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-tail,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .bow-knot,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-paper,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-paper-lines,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-front,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread-button,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-seal,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .seal-crack,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .seal-petal,
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-paper-preview {
+  .letter-collection .envelope-art *,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-art * {
+    transition-property: opacity !important;
+    transition-duration: 300ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+
+  .letter-collection .env-solapa-grupo,
+  .letter-collection .env-hoja,
+  .letter-collection .rs-solapa-grupo,
+  .letter-collection .rs-lado,
+  .letter-collection .rs-hoja-grupo,
+  .letter-collection .rs-ramo-mover,
+  .letter-collection .rs-flor-mover,
+  .letter-collection .rs-cinta,
+  .letter-collection .lr-solapa-grupo,
+  .letter-collection .lr-lado,
+  .letter-collection .lr-hoja-grupo,
+  .letter-collection .lr-ramo-mover,
+  .letter-collection .lr-flor-mover,
+  .letter-collection .tl-solapa-grupo,
+  .letter-collection .tl-lado,
+  .letter-collection .tl-hoja-grupo,
+  .letter-collection .tl-ramo-mover,
+  .letter-collection .tl-cinta,
+  .letter-collection .ir-solapa-grupo,
+  .letter-collection .ir-lado,
+  .letter-collection .ir-hoja-grupo,
+  .letter-collection .ir-ramo-mover,
+  .letter-collection .ir-cinta,
+  .letter-collection .rc-solapa-grupo,
+  .letter-collection .rc-lado,
+  .letter-collection .rc-hoja-grupo,
+  .letter-collection .rc-ramo-mover,
+  .letter-collection .rc-cinta,
+  .letter-collection .gs-solapa-grupo,
+  .letter-collection .gs-lado,
+  .letter-collection .gs-hoja-grupo,
+  .letter-collection .gs-ramo-mover,
+  .letter-collection .gs-cinta,
+  .letter-collection .lavanda-sello-espiga,
+  .letter-collection .lavanda-rama,
+  .letter-collection .girasol-petalos,
+  .letter-collection .girasol-sello-petalos,
+  .letter-collection .girasol-flor,
+  .letter-collection .peonia-capa,
+  .letter-collection .peonia-sello-capa,
+  .letter-collection .cerezo-sello-flor,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .env-solapa-grupo,
+  .letter-collection .letter-envelope[data-reduced-motion='true'] .env-hoja {
     transform: none !important;
   }
 
-  .letter-collection .letter-envelope[data-reduced-motion='true'].abierta .envelope-paper-preview {
-    transform: none;
+  .letter-collection .env-sello,
+  .letter-collection .lavanda-sello,
+  .letter-collection .girasol-sello,
+  .letter-collection .peonia-sello,
+  .letter-collection .cerezo-sello,
+  .letter-collection .rs-sello,
+  .letter-collection .rs-petalo-libre,
+  .letter-collection .lr-sello,
+  .letter-collection .lr-petalo-libre,
+  .letter-collection .tl-sello,
+  .letter-collection .tl-petalo-libre,
+  .letter-collection .ir-sello,
+  .letter-collection .rc-sello,
+  .letter-collection .rc-petalo-libre,
+  .letter-collection .gs-sello,
+  .letter-collection .gs-hoja-libre,
+  .letter-collection .cerezo-petalo {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
   }
 
-  .letter-collection .letter-envelope[data-reduced-motion='true'] .pocket-thread {
-    stroke-dashoffset: 0 !important;
+  .letter-collection .env-hoja,
+  .letter-collection .rs-petalo-libre,
+  .letter-collection .lr-petalo-libre,
+  .letter-collection .tl-petalo-libre,
+  .letter-collection .rc-petalo-libre,
+  .letter-collection .gs-hoja-libre {
+    opacity: 0 !important;
   }
+
+  .letter-collection .envelope-art[data-open='true'] .env-solapa-grupo,
+  .letter-collection .envelope-art[data-open='true'] .env-sello,
+  .letter-collection .envelope-art[data-open='true'] .rs-sello,
+  .letter-collection .envelope-art[data-open='true'] .lr-sello,
+  .letter-collection .envelope-art[data-open='true'] .tl-sello,
+  .letter-collection .envelope-art[data-open='true'] .ir-sello,
+  .letter-collection .envelope-art[data-open='true'] .rc-sello,
+  .letter-collection .envelope-art[data-open='true'] .gs-sello,
+  .letter-collection .envelope-art[data-open='true'] .cerezo-petalo {
+    opacity: 0;
+  }
+
+  .letter-viewer.letter-viewer .poem-image {
+    transition-duration: 1ms !important;
+  }
+}
+
+.letter-collection .letter-envelope[data-reduced-motion='true'] .envelope-art * {
+  transition-property: opacity !important;
+  transition-duration: 300ms !important;
+  transition-delay: 0ms !important;
+  animation: none !important;
+}
+
+.letter-collection .letter-envelope[data-reduced-motion='true'] .env-hoja,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-hoja-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-sello,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-petalo-libre,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-petalo-libre,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-petalo-libre,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-petalo-libre,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-hoja-libre {
+  opacity: 0 !important;
+}
+
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-solapa-grupo,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-lado,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-ramo-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rs-flor-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .lr-flor-mover,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .tl-cinta,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .ir-cinta,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .rc-cinta,
+.letter-collection .letter-envelope[data-reduced-motion='true'] .gs-cinta {
+  transform: none !important;
 }

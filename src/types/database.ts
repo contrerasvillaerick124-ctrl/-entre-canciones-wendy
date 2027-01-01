@@ -38,12 +38,25 @@ export interface Carta {
   updated_at: string;
 }
 
+/* ----- ÁLBUMES ----- */
+export interface Album {
+  id: string;
+  titulo: string;
+  subtitulo: string | null;
+  portada_url: string | null;
+  orden: number;
+  publicado: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 /* ----- RECUERDOS ----- */
 export interface Recuerdo {
   id: string;
   imagen_url: string;
   caption: string | null;
   fecha: string | null;
+  album_id: string | null;
   orden: number;
   publicado: boolean;
   created_at: string;
@@ -83,6 +96,9 @@ export type CancionUpdate = Partial<CancionInsert>;
 export type CartaInsert = Omit<Carta, 'id' | 'created_at' | 'updated_at'>;
 export type CartaUpdate = Partial<CartaInsert>;
 
+export type AlbumInsert = Omit<Album, 'id' | 'created_at' | 'updated_at'>;
+export type AlbumUpdate = Partial<AlbumInsert>;
+
 export type RecuerdoInsert = Omit<Recuerdo, 'id' | 'created_at' | 'updated_at'>;
 export type RecuerdoUpdate = Partial<RecuerdoInsert>;
 
@@ -102,6 +118,11 @@ export interface Database {
         Row: Carta;
         Insert: CartaInsert;
         Update: CartaUpdate;
+      };
+      albumes: {
+        Row: Album;
+        Insert: AlbumInsert;
+        Update: AlbumUpdate;
       };
       recuerdos: {
         Row: Recuerdo;

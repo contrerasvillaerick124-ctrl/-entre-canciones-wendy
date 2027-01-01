@@ -9,7 +9,7 @@ import { MemoryAlbum } from '../../components/Memories/MemoryAlbum';
 
 export function Memories() {
   return (
-    <section className="seccion-recuerdos" aria-label="Nuestros recuerdos">
+    <section className="seccion-recuerdos seccion-recuerdos--tendedero" aria-label="Nuestros recuerdos">
       <div className="contenedor">
         <MemoryAlbum />
       </div>

@@ -1,9 +1,8 @@
 /* ==========================================================================
-   ENTRE CANCIONES, WENDY - Componente MemoryViewer
+   ENTRE CANCIONES, WENDY - MemoryViewer
 
-   Visor de fotografia ampliada con animacion compartida (layoutId), cierre con
-   Escape / clic fuera / boton, flechas y swipe para navegar, y boton "Dar la
-   vuelta" que muestra el reverso (caption en Caveat y fecha formateada).
+   Fotografía ampliada con layoutId compartido, reverso de papel con la nota en
+   Caveat y la fecha en es-ES, navegación con flechas/swipe y foco atrapado.
    ========================================================================== */
 
 import { useEffect, useCallback, useRef, useState } from 'react';
@@ -21,6 +20,14 @@ interface MemoryViewerProps {
   onSiguiente?: () => void;
   tieneAnterior?: boolean;
   tieneSiguiente?: boolean;
+  contador?: string;
+}
+
+function formatearFecha(fecha: string | null): string | null {
+  if (!fecha) return null;
+  const parsed = new Date(fecha);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).format(parsed);
 }
 
 export function MemoryViewer({
@@ -30,6 +37,7 @@ export function MemoryViewer({
   onSiguiente,
   tieneAnterior = false,
   tieneSiguiente = false,
+  contador,
 }: MemoryViewerProps) {
   const reducirMovimiento = useReducedMotion();
   const recuerdoId = recuerdo?.id;
@@ -37,21 +45,38 @@ export function MemoryViewer({
   const contenedorRef = useRef<HTMLDivElement>(null);
   const [imagenLista, setImagenLista] = useState<string | null>(null);
   const [imagenFallida, setImagenFallida] = useState<string | null>(null);
-  const [girado, setGirado] = useState(false);
+  const [giradoId, setGiradoId] = useState<string | null>(null);
   const [touchX, setTouchX] = useState<number | null>(null);
 
-  const fechaFormateada = (f: string | null) => {
-    if (!f) return null;
-    return new Date(f).toLocaleDateString('es-ES', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  };
+  const nota = recuerdo?.titulo?.trim() || '';
+  const fecha = formatearFecha(recuerdo?.fecha ?? null);
+  const tieneReverso = Boolean(nota || fecha);
+  const girado = Boolean(recuerdoId) && giradoId === recuerdoId;
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCerrar();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCerrar();
+        return;
+      }
+      if (e.key === 'Tab' && contenedorRef.current) {
+        const focusables = Array.from(
+          contenedorRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.getClientRects().length > 0);
+        if (focusables.length > 0) {
+          const primero = focusables[0];
+          const ultimo = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === primero) {
+            e.preventDefault();
+            ultimo.focus();
+          } else if (!e.shiftKey && document.activeElement === ultimo) {
+            e.preventDefault();
+            primero.focus();
+          }
+        }
+        return;
+      }
       if (!girado) {
         if (e.key === 'ArrowLeft' && tieneAnterior) onAnterior?.();
         if (e.key === 'ArrowRight' && tieneSiguiente) onSiguiente?.();
@@ -78,7 +103,12 @@ export function MemoryViewer({
   useEffect(() => {
     if (!recuerdo) return;
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = overflowAnterior;
+    };
   }, [handleKeyDown, recuerdo]);
 
   useEffect(() => {
@@ -91,117 +121,103 @@ export function MemoryViewer({
     };
   }, [recuerdoId]);
 
-  const alternarReverso = () => setGirado((g) => !g);
+  const alternarReverso = () => setGiradoId((actual) => (actual === recuerdoId ? null : recuerdoId ?? null));
 
   return (
     <AnimatePresence initial={false}>
       {recuerdo && (
         <motion.div
-          key={recuerdo.id}
+          key="mem-viewer-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reducirMovimiento ? 0.01 : 0.3 }}
-          className="memory-viewer"
+          transition={{ duration: reducirMovimiento ? 0.15 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mem-viewer"
           role="dialog"
           aria-modal="true"
-          aria-label={`Fotografia: ${recuerdo.titulo}`}
+          aria-label={nota ? `Fotografía: ${nota}` : 'Fotografía ampliada'}
           tabIndex={-1}
         >
-          <button type="button" className="memory-viewer-fondo" onClick={onCerrar} aria-label="Cerrar fotografia" />
+          <button type="button" className="mem-viewer__fondo" onClick={onCerrar} aria-label="Cerrar fotografía" />
 
           <motion.div
             ref={contenedorRef}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            initial={reducirMovimiento ? false : { scale: 0.94, y: 18, opacity: 0 }}
-            animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.97, y: 10, opacity: 0 }}
-            transition={{ duration: reducirMovimiento ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="memory-viewer-contenedor"
+            initial={reducirMovimiento ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reducirMovimiento ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
+            transition={{ duration: reducirMovimiento ? 0.15 : 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="mem-viewer__contenedor"
           >
-            <button ref={botonCerrarRef} type="button" className="memory-viewer-cerrar" onClick={onCerrar} aria-label="Cerrar visor">
-              <X size={24} />
+            <button ref={botonCerrarRef} type="button" className="mem-viewer__cerrar" onClick={onCerrar} aria-label="Cerrar visor">
+              <X size={22} aria-hidden="true" />
             </button>
 
             {tieneAnterior && (
-              <button type="button" className="memory-viewer-nav anterior" onClick={onAnterior} aria-label="Fotografia anterior">
-                <ChevronLeft size={28} />
+              <button type="button" className="mem-viewer__nav mem-viewer__nav--anterior" onClick={onAnterior} aria-label="Fotografía anterior">
+                <ChevronLeft size={26} aria-hidden="true" />
               </button>
             )}
             {tieneSiguiente && (
-              <button type="button" className="memory-viewer-nav siguiente" onClick={onSiguiente} aria-label="Fotografia siguiente">
-                <ChevronRight size={28} />
+              <button type="button" className="mem-viewer__nav mem-viewer__nav--siguiente" onClick={onSiguiente} aria-label="Fotografía siguiente">
+                <ChevronRight size={26} aria-hidden="true" />
               </button>
             )}
 
-            {girado ? (
-              /* Reverso: nota escrita atras */
+            {girado && tieneReverso ? (
               <motion.div
+                key={`reverso-${recuerdo.id}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: reducirMovimiento ? 0.01 : 0.4 }}
-                className="memory-reverso"
+                transition={{ duration: reducirMovimiento ? 0.15 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="mem-reverso"
               >
-                <button type="button" className="memory-reverso-cerrar" onClick={alternarReverso} aria-label="Volver al frente">
-                  <X size={20} />
-                </button>
-                <div className="memory-reverso-contenido">
-                  <span className="memory-reverso-sello">&#10004;</span>
-                  <h3 className="memory-reverso-titulo">{recuerdo.titulo}</h3>
-                  {recuerdo.fecha && (
-                    <time className="memory-reverso-fecha" dateTime={recuerdo.fecha}>
-                      {fechaFormateada(recuerdo.fecha)}
+                <div className="mem-reverso__papel">
+                  {nota && <p className="mem-reverso__nota">{nota}</p>}
+                  {fecha && (
+                    <time className="mem-reverso__fecha" dateTime={recuerdo.fecha ?? undefined}>
+                      {fecha}
                     </time>
                   )}
-                  {recuerdo.anotacion && (
-                    <p className="memory-reverso-nota">{recuerdo.anotacion}</p>
-                  )}
-                  <button type="button" className="memory-reverso-girar" onClick={alternarReverso}>
+                  <button type="button" className="mem-boton" onClick={alternarReverso}>
                     Volver al frente
                   </button>
                 </div>
               </motion.div>
             ) : (
-              <div className="memory-viewer-imagen-wrapper">
+              <div className="mem-viewer__foto">
                 {!recuerdo.imagen || imagenFallida === recuerdo.imagen ? (
-                  <div className="memory-viewer-imagen-fallback" role="img" aria-label={`Imagen no disponible: ${recuerdo.titulo}`}>
-                    <span aria-hidden="true">&#10004;</span>
-                    <p>Este recuerdo no pudo cargarse.</p>
+                  <div className="mem-viewer__error" role="img" aria-label="Fotografía no disponible">
+                    Foto no disponible
                   </div>
                 ) : (
                   <>
-                    {imagenLista !== recuerdo.imagen && <div className="memory-viewer-imagen-loading" role="status">Cargando recuerdo…</div>}
+                    {imagenLista !== recuerdo.imagen && <span className="mem-skeleton" role="status" aria-label="Cargando fotografía" />}
                     <motion.img
+                      key={recuerdo.id}
                       src={recuerdo.imagen}
-                      alt={recuerdo.alternativa ?? recuerdo.titulo}
-                      className={`memory-viewer-imagen ${imagenLista === recuerdo.imagen ? 'cargada' : ''}`}
+                      alt={recuerdo.alternativa || ''}
+                      className={`mem-viewer__imagen ${imagenLista === recuerdo.imagen ? 'mem-imagen--lista' : ''}`}
                       layoutId={reducirMovimiento ? undefined : `memory-image-${recuerdo.id}`}
                       onLoad={() => setImagenLista(recuerdo.imagen)}
                       onError={() => setImagenFallida(recuerdo.imagen)}
-                      transition={{ type: 'spring', stiffness: 280, damping: 30 }}
+                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </>
                 )}
               </div>
             )}
 
-            {!girado && (
-              <div className="memory-viewer-info">
-                <h2 className="memory-viewer-titulo">{recuerdo.titulo}</h2>
-                {recuerdo.fecha && (
-                  <time className="memory-viewer-fecha" dateTime={recuerdo.fecha}>
-                    {fechaFormateada(recuerdo.fecha)}
-                  </time>
-                )}
-                {recuerdo.descripcion && <p className="memory-viewer-descripcion">{recuerdo.descripcion}</p>}
-                {recuerdo.anotacion && <p className="memory-viewer-anotacion">{recuerdo.anotacion}</p>}
-                <button type="button" className="memory-viewer-girar" onClick={alternarReverso} aria-label="Dar la vuelta a la fotografia">
+            <div className="mem-viewer__pie">
+              {tieneReverso && !girado && (
+                <button type="button" className="mem-boton" onClick={alternarReverso}>
                   Dar la vuelta
                 </button>
-              </div>
-            )}
+              )}
+              {contador && <span className="mem-contador" aria-live="polite">{contador}</span>}
+            </div>
           </motion.div>
         </motion.div>
       )}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Mail } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -14,7 +14,6 @@ interface MusicProps {
   esReproducible: boolean;
   onToggle: () => void;
   onSetCancion: (c: CancionActiva) => void;
-  onSetOnEnded?: (cb: () => void) => void;
   onAbrirCarta: (cartaId: string) => void;
 }
 
@@ -24,29 +23,14 @@ export function Music({
   esReproducible,
   onToggle,
   onSetCancion,
-  onSetOnEnded,
   onAbrirCarta,
 }: MusicProps) {
   const [searchParams] = useSearchParams();
   const { data: canciones, loading, error, refetch } = useCanciones();
   const lista = (canciones ?? []).map(toCancionPublica);
-  const reproduccionPendienteIdRef = useRef<string | null>(null);
 
   const cancionActivaId = cancion?.id ?? null;
   const estaReproduciendo = estado === 'reproduciendo';
-  const cancionRef = useRef<CancionActiva | null>(cancion ?? null);
-
-  useEffect(() => {
-    cancionRef.current = cancion ?? null;
-  }, [cancion]);
-
-  useEffect(() => {
-    const pendienteId = reproduccionPendienteIdRef.current;
-    if (!pendienteId || cancion?.id !== pendienteId) return;
-    if (estado !== 'idle' && estado !== 'pausado') return;
-    reproduccionPendienteIdRef.current = null;
-    void onToggle();
-  }, [cancion?.id, estado, onToggle]);
 
   useEffect(() => {
     const id = searchParams.get('cancion');
@@ -55,22 +39,6 @@ export function Music({
       if (c) onSetCancion(toCancionActiva(c));
     }
   }, [searchParams, cancionActivaId, lista, onSetCancion]);
-
-  /* Auto-siguiente al terminar la canción (cíclico, sin bucle si solo hay una). */
-  useEffect(() => {
-    if (!onSetOnEnded) return;
-    const handler = () => {
-      const c = cancionRef.current;
-      if (!c) return;
-      const rep = lista.filter((x) => Boolean(x.publicado) && Boolean(x.audio_url));
-      if (rep.length <= 1) return;
-      const i = rep.findIndex((x) => x.id === c.id);
-      const siguiente = rep[(i + 1) % rep.length];
-      onSetCancion(toCancionActiva(siguiente));
-      reproduccionPendienteIdRef.current = siguiente.id;
-    };
-    onSetOnEnded(handler);
-  }, [onSetCancion, onToggle, onSetOnEnded, lista]);
 
   const cancionData = cancion ? lista.find((x) => x.id === cancion.id) : null;
   const cartaRelacionada = cancionData?.carta_id
@@ -83,7 +51,6 @@ export function Music({
   const seleccionarCancion = (c: typeof lista[0]) => {
     if (cancionActivaId === c.id && estado === 'reproduciendo') return;
     onSetCancion(toCancionActiva(c));
-    reproduccionPendienteIdRef.current = c.id;
   };
 
   /* Agrupado por artista, manteniendo el orden de primera aparición. */
@@ -155,7 +122,7 @@ export function Music({
                         >
                           <div className="cancion-portada">
                             {c.portada ? (
-                              <img src={c.portada} alt={`Portada de ${c.titulo}`} className="portada-img" />
+                              <img src={c.portada} alt={`Portada de ${c.titulo}`} className="portada-img" loading="lazy" decoding="async" />
                             ) : (
                               <div className="portada-placeholder" aria-hidden="true">
                                 {inicial(c.titulo)}

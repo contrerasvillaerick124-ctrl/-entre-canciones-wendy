@@ -1,12 +1,9 @@
 /* ==========================================================================
    ENTRE CANCIONES, WENDY - Componente LetterViewer
-   
-   Carta abierta como hoja física: fondo marfil, textura discreta de papel,
-   márgenes cómodos, título, fecha, contenido con saltos de párrafo, y opción
-   para cerrar. La fuente manuscrita Caveat solo para una anotación corta o
-   firma al final, nunca para párrafos largos.
-   
-   Si la carta tiene songId, muestra referencia musical con acción escuchar.
+
+   Panel fijo centrado con scroll propio. El poema (imagen) se muestra entero:
+   ancho 100%, alto automático y sin recortes; si es muy alto se hace scroll
+   dentro del panel. Cabecera sticky con Cerrar, contador y fecha.
    ========================================================================== */
 
 import { useEffect, useRef } from 'react';
@@ -17,13 +14,23 @@ import type { CartaPublica } from '../../lib/adapters';
 import '../../styles/anim/letters.css';
 import '../../styles/anim/letters-variants.css';
 import { LetterPoemImage } from './LetterPoemImage';
+import {
+  CarmesiRamaCarta,
+  GirasolRamaCarta,
+  IrisRamaCarta,
+  LirioRamaCarta,
+  RosaRamaCarta,
+  TulipanRamaCarta,
+} from './variants/DecoracionCarta';
+import type { EnvelopeVariant } from './variants/types';
 
 interface LetterViewerProps {
   carta: CartaPublica;
   onCerrar: () => void;
   onEscucharCancion?: (songId: string) => void;
   imagenUrl?: string | null;
-  esDemo?: boolean;
+  contador?: string;
+  variant?: EnvelopeVariant;
 }
 
 export function LetterViewer({
@@ -31,18 +38,23 @@ export function LetterViewer({
   onCerrar,
   onEscucharCancion,
   imagenUrl = null,
-  esDemo = false,
+  contador,
+  variant,
 }: LetterViewerProps) {
   const reducirMovimiento = useReducedMotion();
-  const duracionApertura = reducirMovimiento ? 0.01 : 0.8;
+  const tema = variant ?? null;
   const dialogoRef = useRef<HTMLElement>(null);
   const botonCerrarRef = useRef<HTMLButtonElement>(null);
+  const esPoema = Boolean(imagenUrl);
 
   useEffect(() => {
     const focoAnterior = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const timer = window.setTimeout(() => botonCerrarRef.current?.focus(), 0);
     return () => {
       window.clearTimeout(timer);
+      document.body.style.overflow = overflowAnterior;
       if (focoAnterior?.isConnected) focoAnterior.focus({ preventScroll: true });
     };
   }, []);
@@ -56,7 +68,7 @@ export function LetterViewer({
     if (event.key !== 'Tab' || !dialogoRef.current) return;
     const focusables = Array.from(dialogoRef.current.querySelectorAll<HTMLElement>(
       'button:not(:disabled):not([tabindex="-1"]), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])'
-    ));
+    )).filter((el) => el.getClientRects().length > 0);
     if (focusables.length === 0) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -69,10 +81,8 @@ export function LetterViewer({
     }
   };
 
-  /* Conservar saltos de párrafo como saltos de línea visuales */
   const parrafos = carta.contenido.split('\n');
 
-  /* Referencia musical desde los datos de Supabase (adaptador) */
   const cancionRelacionada = carta.songId
     ? {
         id: carta.songId,
@@ -100,43 +110,45 @@ export function LetterViewer({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reducirMovimiento ? 0.01 : 0.45 }}
+      transition={{ duration: reducirMovimiento ? 0.01 : 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="letter-viewer-contenedor">
-        {/* Sobre cerrado de fondo (pista visual de que estamos dentro de una carta) */}
-        <motion.div className="letter-viewer-fondo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: duracionApertura }} />
+      <button
+        type="button"
+        className="letter-viewer-fondo-cerrar"
+        aria-label="Cerrar carta"
+        tabIndex={-1}
+        onClick={onCerrar}
+      />
 
-        {/* Hoja de carta */}
-        <motion.article
-          className="hoja-carta"
-          initial={{ opacity: 0, y: 72, scale: 0.94, rotateX: -7 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-          exit={{ opacity: 0, y: 56, scale: 0.97, rotateX: 4 }}
-          transition={{ duration: duracionApertura, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: '50% 100%', transformPerspective: 1200 }}
-        >
-          <header className="hoja-cabecera">
-            <button
-              ref={botonCerrarRef}
-              type="button"
-              className="btn-cerrar-hoja"
-              aria-label={`Cerrar carta: ${carta.titulo}`}
-              onClick={onCerrar}
-            >
-              Cerrar
-            </button>
-            {carta.fecha && (
-              <time className="hoja-fecha">{carta.fecha}</time>
-            )}
-          </header>
+      <motion.article
+        className={`hoja-carta ${esPoema ? 'hoja-carta--poema' : ''} ${tema ? `hoja-carta--${tema}` : ''}`}
+        initial={reducirMovimiento ? { opacity: 0 } : esPoema ? { opacity: 0 } : { opacity: 0, y: 48, scale: 0.96 }}
+        animate={esPoema ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+        exit={reducirMovimiento ? { opacity: 0 } : esPoema ? { opacity: 0, y: 70 } : { opacity: 0, y: 56, scale: 0.97 }}
+        transition={{ duration: reducirMovimiento ? 0.01 : esPoema ? 0.75 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <header className="hoja-cabecera">
+          <button
+            ref={botonCerrarRef}
+            type="button"
+            className="btn-cerrar-hoja"
+            aria-label={`Cerrar carta: ${carta.titulo}`}
+            onClick={onCerrar}
+          >
+            Cerrar
+          </button>
+          <div className="hoja-cabecera__meta">
+            {contador && <span className="hoja-contador" aria-live="polite">{contador}</span>}
+            {carta.fecha && <time className="hoja-fecha">{carta.fecha}</time>}
+          </div>
+        </header>
 
+        <div className="hoja-carta__cuerpo">
           <h1 className="hoja-titulo">{carta.titulo}</h1>
 
           {carta.descripcion && (
             <p className="hoja-subtitulo">{carta.descripcion}</p>
           )}
-
-          {esDemo && <span className="letter-demo-mark">Ejemplo · vista de desarrollo</span>}
 
           {imagenUrl ? (
             <LetterPoemImage src={imagenUrl} alt={carta.titulo} />
@@ -150,8 +162,7 @@ export function LetterViewer({
             <p className="letter-content-empty">Esta carta todavía no tiene poema.</p>
           )}
 
-          {/* Referencia musical (si la carta tiene songId) */}
-          {cancionRelacionada && (
+          {!esPoema && cancionRelacionada && (
             <div className="hoja-referencia-musical">
               <div className="referencia-musical-portada">
                 <div className="referencia-portada-placeholder" />
@@ -165,7 +176,7 @@ export function LetterViewer({
               </div>
               <button
                 type="button"
-                className={`btn-escuchar-cancion no-disponible`}
+                className="btn-escuchar-cancion no-disponible"
                 onClick={manejarEscuchar}
                 disabled
                 aria-label={
@@ -179,25 +190,46 @@ export function LetterViewer({
             </div>
           )}
 
-          {/* Decoración floral sutil (línea divisoria) */}
-          <div className="hoja-divisor" aria-hidden="true" />
+          {!esPoema && <div className="hoja-divisor" aria-hidden="true" />}
 
-          {/* Anotación manuscrita corta opcional (Caveat, no párrafos) */}
-          {carta.descripcion && (
+          {carta.descripcion && !esPoema && (
             <p className="hoja-anotacion">
               — {carta.descripcion.split(' ').slice(0, 6).join(' ')}…
             </p>
           )}
-        </motion.article>
-      </div>
 
-      <button
-        type="button"
-        className="letter-viewer-fondo-cerrar"
-        aria-label="Cerrar carta"
-        tabIndex={-1}
-        onClick={onCerrar}
-      />
+          {tema && (
+            <div className="hoja-carta__decor" aria-hidden="true">
+              {tema === 'lirio' && (
+                <>
+                  <LirioRamaCarta className="hoja-decor hoja-decor--izq" />
+                  <LirioRamaCarta className="hoja-decor hoja-decor--der" />
+                </>
+              )}
+              {tema === 'rosa' && (
+                <>
+                  <RosaRamaCarta className="hoja-decor hoja-decor--izq" />
+                  <RosaRamaCarta className="hoja-decor hoja-decor--der" />
+                </>
+              )}
+              {tema === 'tulipan' && (
+                <>
+                  <TulipanRamaCarta className="hoja-decor hoja-decor--izq" />
+                  <TulipanRamaCarta className="hoja-decor hoja-decor--der" />
+                </>
+              )}
+              {tema === 'iris' && (
+                <>
+                  <IrisRamaCarta className="hoja-decor hoja-decor--izq" />
+                  <IrisRamaCarta className="hoja-decor hoja-decor--der" />
+                </>
+              )}
+              {tema === 'girasol' && <GirasolRamaCarta className="hoja-decor hoja-decor--centro" />}
+              {tema === 'carmesi' && <CarmesiRamaCarta className="hoja-decor hoja-decor--der" />}
+            </div>
+          )}
+        </div>
+      </motion.article>
     </motion.section>
   );
 }

@@ -5,7 +5,7 @@
    reproductor independiente.
    ========================================================================== */
 
-import { Play, Pause, SkipBack, SkipForward } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, RotateCw } from 'lucide-react';
 
 import type { CancionActiva, EstadoReproduccion } from '../../hooks/useAudioPlayer';
 
@@ -20,6 +20,9 @@ interface MusicPlayerBarProps {
   onSetVolumen: (v: number) => void;
   onAnterior: () => void;
   onSiguiente: () => void;
+  onBuscar: (segundos: number) => void;
+  onRetroceder: () => void;
+  onAdelantar: () => void;
 }
 
 export function MusicPlayerBar({
@@ -33,8 +36,12 @@ export function MusicPlayerBar({
   onSetVolumen,
   onAnterior,
   onSiguiente,
+  onBuscar,
+  onRetroceder,
+  onAdelantar,
 }: MusicPlayerBarProps) {
   const girando = estado === 'reproduciendo';
+  const cargando = estado === 'cargando';
 
   return (
     <div className="player-bar">
@@ -45,6 +52,8 @@ export function MusicPlayerBar({
             src={cancion.portada}
             alt={`Portada de ${cancion.titulo}`}
             className="player-bar-portada"
+            loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="player-bar-portada-placeholder" />
@@ -55,7 +64,9 @@ export function MusicPlayerBar({
           {cancion ? (
             <>
               <div className="player-bar-titulo">{cancion.titulo}</div>
-              <div className="player-bar-artista">{cancion.artista}</div>
+              <div className="player-bar-artista" aria-live="polite">
+                {cargando ? 'Cargando…' : cancion.artista}
+              </div>
             </>
           ) : (
             <div className="player-bar-vacio">Sin cancion seleccionada</div>
@@ -74,12 +85,32 @@ export function MusicPlayerBar({
           </button>
           <button
             type="button"
-            aria-label={girando ? 'Pausar' : 'Reproducir'}
+            aria-label="Retroceder 10 segundos"
+            title="Retroceder 10 segundos"
+            className="player-btn"
+            disabled={!esReproducible}
+            onClick={onRetroceder}
+          >
+            <RotateCcw size={14} />
+          </button>
+          <button
+            type="button"
+            aria-label={cargando ? 'Cargando cancion' : girando ? 'Pausar' : 'Reproducir'}
             className={`player-btn player-btn-toggle ${girando ? 'activo' : ''}`}
             disabled={!esReproducible}
             onClick={onToggle}
           >
             {girando ? <Pause size={18} /> : <Play size={18} />}
+          </button>
+          <button
+            type="button"
+            aria-label="Adelantar 10 segundos"
+            title="Adelantar 10 segundos"
+            className="player-btn"
+            disabled={!esReproducible}
+            onClick={onAdelantar}
+          >
+            <RotateCw size={14} />
           </button>
           <button
             type="button"
@@ -108,10 +139,36 @@ export function MusicPlayerBar({
 
       {/* Barra de progreso (solo cuando hay duracion conocida) */}
       {duracion > 0 && (
-        <div className="player-bar-progreso">
+        <div
+          className="player-bar-progreso"
+          style={{ position: 'relative', overflow: 'visible', cursor: 'pointer' }}
+        >
           <div
             className="progreso-pista"
             style={{ width: `${Math.min(progreso * 100, 100)}%` }}
+          />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value={Math.min(100, Math.max(0, progreso * 100))}
+            onChange={(e) => onBuscar((parseFloat(e.target.value) / 100) * duracion)}
+            aria-label="Tiempo de la cancion"
+            title="Arrastra para adelantar o regresar"
+            disabled={!esReproducible}
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: '-8px',
+              bottom: '-8px',
+              width: '100%',
+              height: '20px',
+              margin: 0,
+              opacity: 0,
+              cursor: 'pointer',
+            }}
           />
         </div>
       )}

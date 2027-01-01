@@ -1,4 +1,4 @@
-import type { CancionConCarta, CartaConCancion, Recuerdo, CartaFinal } from '../types/database';
+import type { Album, CancionConCarta, CartaConCancion, Recuerdo, CartaFinal } from '../types/database';
 import type { CancionActiva } from '../hooks/useAudioPlayer';
 
 export interface CancionPublica extends CancionActiva {
@@ -36,8 +36,17 @@ export interface RecuerdoPublico {
   imagen: string;
   alternativa: string | undefined;
   anotacion: string | undefined;
+  albumId: string | null;
   publicado: boolean;
   orden: number;
+}
+
+export interface AlbumPublico {
+  id: string;
+  titulo: string;
+  subtitulo: string | null;
+  portadaUrl: string | null;
+  fotos: RecuerdoPublico[];
 }
 
 export interface CartaFinalPublica {
@@ -108,8 +117,19 @@ export function toRecuerdoPublico(r: Recuerdo): RecuerdoPublico {
     imagen: r.imagen_url,
     alternativa: r.caption ?? undefined,
     anotacion: undefined,
+    albumId: r.album_id ?? null,
     publicado: r.publicado,
     orden: r.orden,
+  };
+}
+
+export function toAlbumPublico(album: Album, fotos: RecuerdoPublico[]): AlbumPublico {
+  return {
+    id: album.id,
+    titulo: album.titulo,
+    subtitulo: album.subtitulo,
+    portadaUrl: album.portada_url ?? fotos[0]?.imagen ?? null,
+    fotos,
   };
 }
 

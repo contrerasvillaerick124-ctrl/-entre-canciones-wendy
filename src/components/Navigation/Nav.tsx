@@ -5,7 +5,7 @@
    Discreta, accesible, con estados de foco visibles.
    ========================================================================== */
 
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, Music, Mail, Image, ArrowRight } from 'lucide-react';
 
@@ -44,6 +44,16 @@ export const Nav = forwardRef<HTMLElement, NavProps>(
     const reducirMovimiento = useReducedMotion();
     const [seccionPendiente, setSeccionPendiente] = useState<Seccion | null>(null);
     const [faseCortina, setFaseCortina] = useState<'cubrir' | 'revelar' | null>(null);
+    const listaRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+      const lista = listaRef.current;
+      if (!lista) return;
+      const activo = lista.querySelector<HTMLElement>('.nav-item.activo');
+      if (!activo) return;
+      if (lista.scrollWidth <= lista.clientWidth + 8) return;
+      activo.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducirMovimiento ? 'auto' : 'smooth' });
+    }, [seccionActiva, reducirMovimiento]);
 
     const manejarClick = useCallback(
       (id: Seccion) => () => {
@@ -96,7 +106,7 @@ export const Nav = forwardRef<HTMLElement, NavProps>(
             <span className="nav-logo">WENDY</span>
           )}
 
-          <div className="nav-lista">
+          <div className="nav-lista" ref={listaRef}>
             {ITEMS.map((item) => {
               const activo = seccionActiva === item.id;
               const Icono = item.icon;

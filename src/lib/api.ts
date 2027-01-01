@@ -7,6 +7,9 @@ import type {
   Carta,
   CartaInsert,
   CartaUpdate,
+  Album,
+  AlbumInsert,
+  AlbumUpdate,
   Recuerdo,
   RecuerdoInsert,
   RecuerdoUpdate,
@@ -139,6 +142,38 @@ export async function updateCarta(id: string, payload: CartaUpdate): Promise<{ d
 
 export async function deleteCarta(id: string): Promise<{ error: string | null }> {
   return handleDeleteRequest(supabase.from('cartas').delete().eq('id', id));
+}
+
+/* ====================== ÁLBUMES ====================== */
+
+export async function getAlbumes(incluirNoPublicados = false): Promise<{ data: Album[]; error: string | null }> {
+  let query = supabase
+    .from('albumes')
+    .select('*')
+    .order('orden', { ascending: true })
+    .order('titulo', { ascending: true });
+
+  if (!incluirNoPublicados) {
+    query = query.eq('publicado', true);
+  }
+
+  return handleArrayRequest<Album>(query);
+}
+
+export async function createAlbum(payload: AlbumInsert): Promise<{ data: Album | null; error: string | null }> {
+  return handleRequest<Album>(
+    supabase.from('albumes').insert(payload).select('*').single()
+  );
+}
+
+export async function updateAlbum(id: string, payload: AlbumUpdate): Promise<{ data: Album | null; error: string | null }> {
+  return handleRequest<Album>(
+    supabase.from('albumes').update(payload).eq('id', id).select('*').single()
+  );
+}
+
+export async function deleteAlbum(id: string): Promise<{ error: string | null }> {
+  return handleDeleteRequest(supabase.from('albumes').delete().eq('id', id));
 }
 
 /* ====================== RECUERDOS ====================== */

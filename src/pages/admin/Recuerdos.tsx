@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Plus, Pencil, Trash2, Loader2, X, Image } from 'lucide-react';
 import { useRecuerdos } from '../../hooks/useRecuerdos';
 import { useToast } from '../../components/admin/Toast';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
 import { AdminTable } from '../../components/admin/AdminTable';
 import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
-import { FormField, Input, Textarea, ToggleSwitch } from '../../components/admin/FormField';
+import { FormField, Input, Select, Textarea, ToggleSwitch } from '../../components/admin/FormField';
 import { ImageUploader } from '../../components/admin/ImageUploader';
+import { useAlbumes } from '../../hooks/useAlbumes';
 
 interface RecuerdoFormData {
   imagen_url: string | null;
   caption: string;
   fecha: string;
+  album_id: string | null;
   publicado: boolean;
   orden: number;
 }
@@ -20,6 +22,7 @@ const INITIAL_FORM: RecuerdoFormData = {
   imagen_url: null,
   caption: '',
   fecha: '',
+  album_id: null,
   publicado: false,
   orden: 0,
 };
@@ -44,8 +47,10 @@ function truncate(text: string | null, max: number): string {
 
 export function Recuerdos() {
   const { data: recuerdos, loading, error, refetch, create, update, remove } = useRecuerdos({ incluirNoPublicados: true });
+  const { data: albumes } = useAlbumes({ incluirNoPublicados: true });
   const { showToast } = useToast();
 
+  const [filtroAlbum, setFiltroAlbum] = useState<string>('');
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<RecuerdoFormData>(INITIAL_FORM);
@@ -65,6 +70,7 @@ export function Recuerdos() {
       imagen_url: recuerdo.imagen_url,
       caption: recuerdo.caption || '',
       fecha: recuerdo.fecha || '',
+      album_id: recuerdo.album_id ?? null,
       publicado: recuerdo.publicado,
       orden: recuerdo.orden,
     });
@@ -129,6 +135,14 @@ export function Recuerdos() {
     }
   };
 
+  const nombreAlbum = (albumId: string | null) =>
+    albumId ? (albumes.find((a) => a.id === albumId)?.titulo ?? 'Álbum eliminado') : 'Sin álbum';
+
+  const recuerdosVisibles = useMemo(
+    () => (filtroAlbum ? recuerdos.filter((r) => (filtroAlbum === '__sin_album__' ? !r.album_id : r.album_id === filtroAlbum)) : recuerdos),
+    [recuerdos, filtroAlbum]
+  );
+
   const columns = [
     {
       key: 'imagen_url',
@@ -160,6 +174,15 @@ export function Recuerdos() {
       render: (r: typeof recuerdos[0]) => (
         <span className={r.fecha ? '' : 'admin-recuerdo__empty'}>
           {formatFecha(r.fecha)}
+        </span>
+      ),
+    },
+    {
+      key: 'album_id',
+      header: 'Álbum',
+      render: (r: typeof recuerdos[0]) => (
+        <span className={r.album_id ? '' : 'admin-recuerdo__empty'}>
+          {nombreAlbum(r.album_id)}
         </span>
       ),
     },
@@ -233,9 +256,24 @@ export function Recuerdos() {
         </div>
       )}
 
+      <div className="admin-filtro-album">
+        <label htmlFor="admin-filtro-album">Filtrar por álbum</label>
+        <Select
+          id="admin-filtro-album"
+          value={filtroAlbum}
+          onChange={(e) => setFiltroAlbum(e.target.value)}
+        >
+          <option value="">Todos los álbumes</option>
+          <option value="__sin_album__">Sin álbum</option>
+          {albumes.map((album) => (
+            <option key={album.id} value={album.id}>{album.titulo}</option>
+          ))}
+        </Select>
+      </div>
+
       <AdminTable
         columns={columns}
-        data={recuerdos}
+        data={recuerdosVisibles}
         loading={loading}
         emptyMessage="Aún no hay recuerdos. Añade el primero."
         emptyIcon={<Image size={48} aria-hidden="true" />}
@@ -253,6 +291,7 @@ export function Recuerdos() {
           setFormErrors={setFormErrors}
           submitting={submitting}
           onSubmit={handleSubmit}
+          albumes={albumes}
         />
       )}
 
@@ -282,6 +321,7 @@ interface RecuerdoFormModalProps {
   setFormErrors: React.Dispatch<React.SetStateAction<Partial<RecuerdoFormData>>>;
   submitting: boolean;
   onSubmit: (e: React.FormEvent) => void;
+  albumes: { id: string; titulo: string }[];
 }
 
 function RecuerdoFormModal({
@@ -294,6 +334,7 @@ function RecuerdoFormModal({
   setFormErrors,
   submitting,
   onSubmit,
+  albumes,
 }: RecuerdoFormModalProps) {
   if (!open) return null;
 
@@ -319,6 +360,19 @@ function RecuerdoFormModal({
               value={formData.imagen_url}
               onChange={url => handleChange('imagen_url', url)}
             />
+          </FormField>
+
+          <FormField label="Álbum" hint="Opcional: agrupa la foto en un álbum">
+            <Select
+              value={formData.album_id || ''}
+              onChange={e => handleChange('album_id', e.target.value || null)}
+              disabled={submitting}
+            >
+              <option value="">Sin álbum</option>
+              {albumes.map((album) => (
+                <option key={album.id} value={album.id}>{album.titulo}</option>
+              ))}
+            </Select>
           </FormField>
 
           <FormField label="Caption" hint="Texto breve descriptivo (opcional)">
